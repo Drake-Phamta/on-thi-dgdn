@@ -79,7 +79,7 @@ function vHome() {
   app.innerHTML = `
   <section class="band"><div class="band-in">
     <div>
-      <p class="band-brand">Ôn thi · Định giá doanh nghiệp</p>
+      <p class="band-brand"><span>Ôn thi · Định giá doanh nghiệp</span>${themeBtn()}</p>
       <div class="cd" id="cd">${countdown()}</div>
       <p class="cd-sub">${before ? 'nữa là vào phòng thi · 10:00, Thứ Sáu 18/12' : 'Chúc bạn làm bài tốt.'}</p>
       <p class="band-prog"><b>${nDone}/${ORDER.length}</b> bài đã học · <b>${nM}/${gids.length}</b> dạng đã thành thạo</p>
@@ -521,5 +521,24 @@ function route() {
   document.querySelectorAll('#tabs a').forEach(a => { const on = a.dataset.t === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
 }
+/* ================= Nền trắng / nền tối =================
+   Mặc định nền trắng (đặt trong <head> trước khi vẽ trang); bấm nút để đổi, lựa chọn lưu trên máy. */
+const MOON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const SUN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const themeInner = () => isDark() ? `${SUN}<span>Nền trắng</span>` : `${MOON}<span>Nền tối</span>`;
+const themeBtn = () => `<button class="tbtn" type="button" data-theme-btn aria-label="${isDark() ? 'Chuyển sang nền trắng' : 'Chuyển sang nền tối'}">${themeInner()}</button>`;
+function paintTheme() {
+  document.querySelectorAll('[data-theme-btn]').forEach(b => { b.innerHTML = themeInner(); b.setAttribute('aria-label', isDark() ? 'Chuyển sang nền trắng' : 'Chuyển sang nền tối'); });
+}
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('dgdn-theme', t); } catch (e) { /* bỏ qua */ }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#0f1116' : '#f1efe9';
+  paintTheme();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-theme-btn]')) setTheme(isDark() ? 'light' : 'dark'); });
+
 window.addEventListener('hashchange', route);
 route();
+paintTheme();
