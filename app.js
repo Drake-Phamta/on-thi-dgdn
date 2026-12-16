@@ -544,3 +544,8 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-btn]
 window.addEventListener('hashchange', route);
 route();
 paintTheme();
+
+/* Lưu sẵn trang để mở được khi mất mạng (khi thêm vào màn hình chính trên điện thoại) */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* không có cũng không sao */ }); });
+}

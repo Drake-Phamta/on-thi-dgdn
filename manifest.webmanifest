@@ -1,0 +1,16 @@
+{
+  "name": "Ôn thi Định giá doanh nghiệp",
+  "short_name": "Ôn ĐGDN",
+  "description": "Ôn thi Định giá doanh nghiệp: cấu trúc đề, lộ trình ưu tiên, bài luyện chấm tự động, thẻ nhớ, đề thử bấm giờ.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1efe9",
+  "theme_color": "#f1efe9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
