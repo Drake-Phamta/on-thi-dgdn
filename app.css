@@ -109,6 +109,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
 }
 .cta small { display: block; font-size: 13.5px; font-weight: 500; opacity: .9; }
 .cta b { display: block; font-family: var(--serif); font-size: 18.5px; font-weight: 600; line-height: 1.3; }
+.cta em { display: block; margin-top: 3px; font-size: 13.5px; font-style: normal; opacity: .85; }
 .cta .arr { font-size: 22px; }
 
 /* ===== Trang chính ===== */
@@ -124,12 +125,13 @@ a.card { display: block; color: inherit; text-decoration: none; }
 .band .cta { margin: 22px 0 0; background: var(--paper); color: var(--ink); }
 .band .cta small { opacity: 1; color: var(--blue); }
 .band .cta .arr { color: var(--blue); }
+.band .cta em { opacity: 1; color: var(--mut); }
 
-.hgrid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; margin-top: -36px; }
-.hgrid > div { min-width: 0; }
-.hr > :first-child { margin-top: 20px; }
-.hr h2 { font-size: 20px; }
-.hr .src h2 { margin-top: 30px; }
+.hgrid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; margin-top: -36px; }
+.hgrid > * { min-width: 0; }
+.hgrid .card { margin: 0; }
+.hgrid .card h2 { font-size: 20px; }
+.h-plan { display: flex; flex-direction: column; gap: 12px; }
 
 /* Tờ đề */
 .sheet { background: var(--paper); border-radius: 3px; box-shadow: var(--sh); padding: 20px 18px 16px; }
@@ -166,15 +168,15 @@ a.card { display: block; color: inherit; text-decoration: none; }
 
 /* Lịch */
 .tl { list-style: none; margin: 0; padding: 0; }
-.tl li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; margin: 0; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.tl li { display: grid; grid-template-columns: 62px 1fr; gap: 12px; margin: 0; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .tl li.day { display: block; padding: 18px 0 4px; border-top: 0; font: 600 16px/1.3 var(--serif); }
 .tl li.day:first-child { padding-top: 0; }
 .tl li.day + li { border-top: 0; }
 .tl .time { font-size: 13px; line-height: 1.35; color: var(--mut); font-variant-numeric: tabular-nums; }
 .tl li.past { color: var(--mut); }
 .tl li.past .chip { opacity: .75; }
-.tl li.now .time { color: var(--red); }
-.tl .now-tag { display: block; margin-top: 6px; font: 400 17px/1 var(--hand); color: var(--red); transform: rotate(-4deg); }
+.tl li.now .time, .tl li.next .time { color: var(--red); }
+.tl .now-tag { display: block; margin-top: 6px; font: 400 16px/1 var(--hand); color: var(--red); white-space: nowrap; transform: rotate(-4deg); transform-origin: left center; }
 .chips, .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .jump { margin: 0 0 6px; }
 .chip {
@@ -186,8 +188,8 @@ a.card { display: block; color: inherit; text-decoration: none; }
 .chip.mk { color: var(--blue); border-color: var(--blue); }
 
 /* Trong phòng thi */
-.hr h3 { margin: 18px 0 4px; font-size: 16.5px; }
-.hr .card > h2 + h3 { margin-top: 4px; }
+.hgrid h3 { margin: 18px 0 4px; font-size: 16.5px; }
+.hgrid .card > h2 + h3 { margin-top: 4px; }
 .alloc > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .alloc > div:first-child { border-top: 0; }
 .alloc b { font-family: var(--serif); font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
@@ -328,6 +330,8 @@ details.acc[open] { padding-bottom: 10px; }
 .sum b { font: 400 24px/1 var(--hand); color: var(--red); }
 
 /* ===== Thẻ nhớ ===== */
+.grid2, .grid3 { display: grid; gap: 12px; margin: 12px 0; }
+.grid2 > .card, .grid3 > .card { margin: 0; }
 .deck h3 { margin: 0; }
 .deck .bar { margin-top: 12px; }
 .bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--rule); }
@@ -381,6 +385,11 @@ details.acc[open] { padding-bottom: 10px; }
 @media (min-width: 700px) {
   h1 { font-size: 34px; }
   .mk-bar { margin: 0; border-radius: 0 0 4px 4px; }
+  .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rules > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 24px; align-items: baseline; }
+  .pt-in { max-width: 420px; }
+  .fc { min-height: 340px; }
 }
 @media (min-width: 960px) {
   .tabs { position: sticky; top: 0; bottom: auto; padding-bottom: 0; border-top: 0; border-bottom: 1px solid var(--line); }
@@ -397,14 +406,20 @@ details.acc[open] { padding-bottom: 10px; }
   #app { padding-top: 28px; padding-bottom: 72px; }
   #app.home { padding-top: 0; }
   .band { padding: 44px 0 84px; }
-  .band-in { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: end; }
+  .band-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: end; }
   .band .band-brand { display: none; }
   .cd { font-size: 26px; }
   .cd b { font-size: 76px; }
   .band .cta { margin: 0 0 4px; padding: 18px 20px; }
   .band .cta b { font-size: 20px; }
-  .hgrid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; margin-top: -48px; }
-  .hr > :first-child { margin-top: 0; }
+  .hgrid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin-top: -48px; }
+  /* hai tờ giấy cùng hàng kết thúc ngang nhau */
+  .h-sheet { display: flex; flex-direction: column; }
+  .sheet { flex: 1; display: flex; flex-direction: column; }
+  .sh-note { margin-bottom: 16px; }
+  .sh-foot { margin-top: auto; }
+  .h-plan .nowc { display: none; }
+  .h-plan > .card:last-child { flex: 1; }
   .sheet { padding: 30px 32px 22px; }
   .sheet .sh-t { font-size: 22px; }
   .sbox { width: 86px; }

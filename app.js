@@ -29,7 +29,7 @@ const nextLesson = () => ORDER.find(id => !S.ls[id]);
 const lis = a => a.map(x => `<li>${x}</li>`).join('');
 const sec = (t, body, id) => `<section class="sec"${id ? ` id="${id}"` : ''}><h2>${t}</h2>${body}</section>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const cta = (href, small, big) => `<a class="cta" href="${href}"><span><small>${small}</small><b>${big}</b></span><span class="arr" aria-hidden="true">→</span></a>`;
+const cta = (href, small, big, sub) => `<a class="cta" href="${href}"><span><small>${small}</small><b>${big}</b>${sub ? `<em>${sub}</em>` : ''}</span><span class="arr" aria-hidden="true">→</span></a>`;
 const back = (href, t) => `<a class="back" href="${href}">‹ ${t}</a>`;
 const mastered = g => !!(S.g[g] && S.g[g].m);
 
@@ -84,16 +84,13 @@ function vHome() {
       <p class="cd-sub">${before ? 'nữa là vào phòng thi · 10:00, Thứ Sáu 18/12' : 'Chúc bạn làm bài tốt.'}</p>
       <p class="band-prog"><b>${nDone}/${ORDER.length}</b> bài đã học · <b>${nM}/${gids.length}</b> dạng đã thành thạo</p>
     </div>
-    ${nx ? cta(`#bai-${nx}`, `Học tiếp · ${trackOf(nx).short}`, LESSONS[nx].t) : cta('#de', 'Đã học hết lộ trình', 'Làm đề thử bấm giờ 90′')}
+    ${nx ? cta(`#bai-${nx}`, `Học tiếp · ${trackOf(nx).short}`, LESSONS[nx].t, nextSub(nx)) : cta('#de', 'Đã học hết lộ trình', 'Làm đề thử bấm giờ 90′')}
   </div></section>
   <div class="hgrid">
-    <div class="hl">${sheet()}</div>
-    <div class="hr">
-      ${cur ? nowCard(cur, now) : ''}
-      <section class="card"><h2>Lịch ôn đến giờ thi</h2>${timeline(now)}</section>
-      <section class="card"><h2>Trong phòng thi</h2>${TIPS}</section>
-      <section class="src"><h2>Trang này dựa trên gì</h2>${SRC}</section>
-    </div>
+    <div class="h-sheet">${sheet()}</div>
+    <div class="h-plan">${cur ? nowCard(cur, now) : ''}<section class="card"><h2>Lịch ôn đến giờ thi</h2>${timeline(now)}</section></div>
+    <section class="card h-tips"><h2>Trong phòng thi</h2>${TIPS}</section>
+    <section class="card h-src"><h2>Trang này dựa trên gì</h2>${SRC}</section>
   </div>`;
   timers.push(setInterval(() => { const el = document.getElementById('cd'); if (el) el.innerHTML = countdown(); }, 20000));
   app.onclick = e => {
@@ -130,6 +127,8 @@ function sheetRow(q) {
   </a>`;
 }
 
+const nextSub = id => { const tr = trackOf(id), i = tr.lessons.indexOf(id); return `Bài ${i + 1}/${tr.lessons.length} của ${tr.short.split(' · ')[0]} · ${LESSONS[id].time}`; };
+
 function nowCard(b, now) {
   const live = now >= at(b.d, b.from);
   return `<section class="card nowc"><p class="now-k"><span class="pen">${live ? 'Theo lịch, bây giờ' : 'Lịch tiếp theo'}</span><span>${dayName(b.d)} · ${b.from}–${hmTo(b)}</span></p><p class="now-t">${b.t}</p>${chips(b)}</section>`;
@@ -137,10 +136,13 @@ function nowCard(b, now) {
 
 function timeline(now) {
   let last = '';
-  return '<ol class="tl">' + PLAN.map(b => {
-    const st = now >= endT(b) ? 'past' : now >= at(b.d, b.from) ? 'now' : '';
+  const live = PLAN.findIndex(b => now >= at(b.d, b.from) && now < endT(b));
+  const next = live < 0 ? PLAN.findIndex(b => now < at(b.d, b.from)) : -1;
+  return '<ol class="tl">' + PLAN.map((b, i) => {
+    const st = i === live ? 'now' : i === next ? 'next' : now >= endT(b) ? 'past' : '';
+    const tag = st === 'now' ? 'bây giờ' : st === 'next' ? 'tiếp theo' : '';
     const day = b.d !== last ? `<li class="day">${dayName(b.d)}</li>` : ''; last = b.d;
-    return `${day}<li class="${st}"><span class="time">${b.from}<br>${hmTo(b)}${st === 'now' ? '<span class="now-tag">bây giờ</span>' : ''}</span><div><div>${b.t}</div>${chips(b)}</div></li>`;
+    return `${day}<li class="${st}"><span class="time">${b.from}<br>${hmTo(b)}${tag ? `<span class="now-tag">${tag}</span>` : ''}</span><div><div>${b.t}</div>${chips(b)}</div></li>`;
   }).join('') + '</ol>';
 }
 
@@ -380,10 +382,10 @@ function vPrac(id) {
 /* ================= Thẻ nhớ ================= */
 function vDecks() {
   app.innerHTML = `<header class="top"><h1>Thẻ nhớ</h1><p class="sub">Đọc mặt trước, tự trả lời trong đầu, chạm để lật. Thẻ “Chưa nhớ” quay lại cuối lượt.</p></header>
-    ${Object.entries(CARDS).map(([k, d]) => {
+    <div class="grid3">${Object.entries(CARDS).map(([k, d]) => {
       const kn = d.items.filter((_, i) => (S.c[k] || {})[i] === 1).length;
       return `<a class="card deck" href="#the-${k}"><div class="deck-t"><h3>${d.name}</h3><span class="mut small">${d.items.length} thẻ · đã nhớ ${kn}</span></div><div class="bar"><i style="width:${Math.round(kn / d.items.length * 100)}%"></i></div></a>`;
-    }).join('')}
+    }).join('')}</div>
     <p class="note">Sáng thứ Sáu: lướt bộ “Công thức” và “Bẫy mất điểm” một lượt trước khi vào phòng thi.</p>`;
 }
 
@@ -430,10 +432,10 @@ function mockScore(m) {
 
 function vMocks() {
   app.innerHTML = `<header class="top"><h1>Đề thử</h1><p class="sub">Làm ra giấy, bấm giờ 90 phút. Xong mở lời giải từng câu và tự chấm theo thang điểm.</p></header>
-    ${MOCKS.map(m => {
+    <div class="grid2">${MOCKS.map(m => {
       const sc = mockScore(m);
       return `<a class="card deck" href="#de-${m.id}"><div class="badges">${m.real ? '<span class="bd hot">Đề thật 2025</span>' : '<span class="bd">Dự đoán theo cấu trúc năm nay</span>'}</div><h3>${m.t}</h3><p class="mut small">${m.sub}</p>${sc.any ? `<div class="small">Tự chấm gần nhất: <b class="pen">${fmt(sc.v)}/10</b></div>` : ''}</a>`;
-    }).join('')}
+    }).join('')}</div>
     <p class="note">Gợi ý: làm Đề thật 04 và 02 sau khi học xong Câu 4 và Câu 2; Đề dự đoán 1 tối thứ Năm; Đề dự đoán 2 sáng thứ Sáu (đọc lời giải là đủ nếu thiếu giờ).</p>`;
 }
 
