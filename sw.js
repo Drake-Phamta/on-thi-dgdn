@@ -1,8 +1,8 @@
 /* Cho phép mở trang khi mất mạng.
    File của trang: tải bản mới từ mạng trước; mất mạng hoặc mạng quá chậm (3,5 giây) thì dùng bản đã lưu.
    Phông chữ: dùng bản đã lưu trước (phông không đổi). Đổi số phiên bản ở CACHE mỗi khi đổi ?v= trong index.html. */
-const CACHE = 'dgdn-v5';
-const CORE = ['./', './index.html', './app.css?v=5', './content.js?v=5', './gen.js?v=5', './app.js?v=5',
+const CACHE = 'dgdn-v6';
+const CORE = ['./', './index.html', './app.css?v=6', './content.js?v=6', './gen.js?v=6', './app.js?v=6',
   './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

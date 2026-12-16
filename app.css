@@ -253,6 +253,62 @@ details.acc[open] { padding-bottom: 10px; }
 .traps li::before { content: "!"; position: absolute; left: 14px; top: 6px; font: 400 24px/1.2 var(--hand); color: var(--red); }
 .lesson-end { margin: 34px 0 10px; }
 
+/* ===== Bài lý thuyết: hiểu nôm na → ví dụ → viết vào bài thi → tự hỏi ===== */
+.lab { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--mut); }
+.idea > h2 { display: flex; align-items: baseline; gap: 10px; }
+.y-n { flex: none; min-width: 16px; font: 400 30px/1 var(--hand); color: var(--red); transform: rotate(-4deg); }
+.say p { margin: 2px 0 6px; font-family: var(--serif); font-size: 18.5px; line-height: 1.6; }
+.eg { margin: 14px 0; padding: 10px 14px; background: var(--fill); border-left: 3px solid var(--line); border-radius: 0 4px 4px 0; font-size: 15.5px; }
+.eg p { margin: 2px 0; }
+.book { position: relative; margin: 14px 0; padding: 12px 14px 12px 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; color: var(--blue); font-size: 15.5px; line-height: 1.65; }
+.book::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; border-left: 1.5px solid var(--red); opacity: .45; }
+.book .lab { margin-bottom: 4px; font: 400 18px/1.2 var(--hand); color: var(--red); }
+.book p { margin: 2px 0 8px; }
+.book p:last-child { margin-bottom: 0; }
+.use { margin: 12px 0; font-size: 15px; }
+.use .lab { display: inline; margin-right: 6px; }
+details.chk { margin: 14px 0 0; padding: 0 12px; background: var(--paper); border: 1.5px dashed var(--line); border-radius: 4px; }
+details.chk > summary { position: relative; padding: 10px 30px 10px 0; font-weight: 500; list-style: none; cursor: pointer; }
+details.chk > summary::-webkit-details-marker { display: none; }
+details.chk > summary::after { content: "?"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font: 400 26px/1 var(--hand); color: var(--red); }
+details.chk[open] > summary::after { content: "−"; color: var(--mut); }
+details.chk .ans { padding: 8px 0 12px; border-top: 1px dashed var(--line); font-size: 15.5px; }
+details.chk .ans .lab { color: var(--ok); }
+details.chk .ans p { margin: 2px 0; }
+.so { color: var(--blue); font-weight: 500; }
+.dl .so { margin-top: 3px; }
+.li.here { background: var(--blue-soft); }
+.li.here .ic { color: var(--blue); }
+/* bảng so sánh 2 cột */
+.cmp { margin: 12px 0; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.cmp-r { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 9px 12px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; }
+.cmp-r:first-child, .cmp-h + .cmp-r { border-top: 0; }
+.cmp-r > span { grid-column: 1 / -1; margin-bottom: 2px; font-size: 12.5px; font-weight: 600; color: var(--mut); }
+.cmp-r p { margin: 0; }
+.cmp-r > :last-child { padding-left: 12px; border-left: 1px solid var(--rule); }
+.cmp-h { border-bottom: 1px solid var(--ink); font-family: var(--serif); font-size: 16.5px; }
+/* 2 câu hỏi chọn cơ sở giá trị */
+.q2 { margin: 12px 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.q2-h { margin-bottom: 8px; font-family: var(--serif); font-size: 17px; font-weight: 600; }
+/* 3 cách tiếp cận */
+.apr { display: grid; gap: 10px; margin: 12px 0; }
+.apr > div { padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.apr-k { display: block; font-size: 13px; font-weight: 600; color: var(--mut); }
+.apr b { display: block; font-family: var(--serif); font-size: 17.5px; }
+.apr p { margin: 6px 0 0; font-size: 15px; }
+.apr .apr-q { font-family: var(--serif); font-size: 16.5px; font-style: italic; }
+/* nguyên liệu của từng phương pháp */
+.need { margin: 12px 0; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.need > div { padding: 10px 12px; border-top: 1px solid var(--rule); }
+.need > div:first-child { border-top: 0; }
+.need b { display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 16.5px; }
+.need p { position: relative; margin: 3px 0 0; padding-left: 66px; font-size: 15px; line-height: 1.45; }
+.need i { position: absolute; left: 0; top: 1px; font-style: normal; font-size: 13px; font-weight: 600; }
+.need i.y { color: var(--ok); }
+.need i.n { color: var(--no); }
+.need i.w { color: var(--mut); }
+@media (min-width: 700px) { .apr { grid-template-columns: repeat(3, 1fr); } }
+
 /* Bảng */
 .tw { overflow-x: auto; margin: 10px 0; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; -webkit-overflow-scrolling: touch; }
 .tw table { width: 100%; border-collapse: collapse; font-size: 14px; }

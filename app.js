@@ -17,7 +17,7 @@ const GROUPS = [
 ];
 /* Trọng số khi trộn đề: dạng nhiều điểm, đã ra trong đề thật thì gặp nhiều hơn */
 const W = { lctt: 6, dcf: 5, anc: 6, fcf: 2, capm: 2, nd59: 2, gordon: 2, ddm: 2, pepb: 2, pe: 2, composite: 2, wacc: 1, tvm: 1.5, risk: .5 };
-const SHORT = { nen: 'CAPM · WACC', lctt: 'FCFE từ LCTT', fcf: 'FCFE · FCFF', dcf: 'Chiết khấu FCF', anc: 'ANC', nd59: 'NĐ59', gordon: 'Gordon', ddm: 'Cổ tức nhiều GĐ', pepb: 'P/E · P/B', pegordon: 'P/E hợp lý', tonghop: 'Bài tổng hợp', wacc: 'WACC', tvm: 'Tiền tệ', c1khung: 'Khung 4 bước', c1coso: 'Cơ sở giá trị', c1pp: 'Chọn phương pháp', c1nt: 'Nguyên tắc', c1luyen: 'Luyện tình huống', risk: 'Rủi ro' };
+const SHORT = { nen: 'CAPM · WACC', lctt: 'FCFE từ LCTT', fcf: 'FCFE · FCFF', dcf: 'Chiết khấu FCF', anc: 'ANC', nd59: 'NĐ59', gordon: 'Gordon', ddm: 'Cổ tức nhiều GĐ', pepb: 'P/E · P/B', pegordon: 'P/E hợp lý', tonghop: 'Bài tổng hợp', wacc: 'WACC', tvm: 'Tiền tệ', c1goc: 'Từ số 0: DN, giá trị', c1coso: 'Cơ sở giá trị', c1nt: '5 nguyên tắc', c1yt: 'Yếu tố ảnh hưởng', c1pp: 'Chọn phương pháp', c1khung: 'Khung trả lời', c1luyen: 'Luyện tình huống', risk: 'Rủi ro' };
 const DAYS = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 const dayName = d => { const [y, m, dd] = d.split('-').map(Number); return `${DAYS[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]} ${dd}/${m}`; };
@@ -170,7 +170,7 @@ function vPath() {
 
 function lessonRow(id, i) {
   const L = LESSONS[id], done = !!S.ls[id];
-  const kind = L.gen ? (mastered(L.gen) ? 'đã thành thạo' : 'có bài luyện') : L.mcq ? 'trắc nghiệm tình huống' : L.open ? 'tự luận, tự chấm' : '';
+  const kind = L.gen ? (mastered(L.gen) ? 'đã thành thạo' : 'có bài luyện') : L.learn ? 'lý thuyết dễ hiểu, có tự kiểm tra' : L.mcq ? 'trắc nghiệm tình huống' : L.open ? 'tự luận, tự chấm' : '';
   return `<a class="li" href="#bai-${id}"><span class="ic${done ? ' done' : ''}">${done ? '<i class="tick" title="Đã học xong"></i>' : i + 1}</span><span class="tx"><b>${L.t}</b><small>${L.time}${kind ? ' · ' + kind : ''}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
 }
 
@@ -181,26 +181,31 @@ function vLesson(id) {
   const L = LESSONS[id]; if (!L) return vPath();
   const tr = trackOf(id), nx = ORDER[ORDER.indexOf(id) + 1];
   const jumps = [];
+  if (L.learn) L.learn.forEach((y, i) => jumps.push(['y' + (i + 1), `${i + 1}. ${y.k}`]));
   if (L.f) jumps.push(['s-f', 'Công thức']);
   if (L.rules) jumps.push(['s-r', 'Bảng điều chỉnh']);
   if (L.ex) jumps.push(['s-ex', 'Bài mẫu']);
   if (L.gen) jumps.push(['s-pw', 'Luyện ngay']);
-  if (L.mcq) jumps.push(['s-mcq', 'Trắc nghiệm']);
+  if (L.mcq) jumps.push(['s-mcq', L.learn ? 'Tự kiểm tra' : 'Trắc nghiệm']);
   if (L.traps) jumps.push(['s-tr', 'Bẫy']);
   let h = `${back('#lo-trinh', 'Lộ trình')}
-    <header class="top"><p class="eyebrow">${tr.short} · ${L.time}</p><h1>${L.t}</h1></header>
+    <header class="top"><p class="eyebrow">${tr.short} · bài ${tr.lessons.indexOf(id) + 1}/${tr.lessons.length} · ${L.time}</p><h1>${L.t}</h1></header>
     <p class="why">${L.why}</p>
     ${jumps.length > 1 ? `<div class="jump">${jumps.map(([k, t]) => `<button class="chip" data-x="jump" data-to="${k}">${t}</button>`).join('')}</div>` : ''}`;
   if (L.spot) h += sec('Nhận ra dạng này khi', `<ul class="plain">${lis(L.spot)}</ul>`);
+  if (L.map) h += sec('Cả Chương 1 trên một trang', `<p>Chương 1 chỉ trả lời một câu hỏi: <b>doanh nghiệp này đáng bao nhiêu tiền?</b> Muốn trả lời cho chắc, đi lần lượt qua các bước dưới đây, mỗi bước là một bài.</p><div class="list">${tr.lessons.map((lid, i) => mapRow(lid, i, lid === id)).join('')}</div>`);
+  if (L.intro) h += L.intro;
+  if (L.learn) h += L.learn.map(ideaSec).join('');
   if (L.f) h += sec('Công thức', L.f.map(x => `<div class="f">${x}</div>`).join('') + (L.fnote ? `<p class="note">${L.fnote}</p>` : ''), 's-f');
   if (L.rules) h += sec('Bảng điều chỉnh', `<div class="rules">${L.rules.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`, 's-r');
   if (L.steps) h += sec('Các bước làm', `<ol class="steps">${lis(L.steps)}</ol>`);
   if (L.blocks) h += L.blocks.map(b => sec(b.h, `<div class="blk">${b.html}</div>`)).join('');
   if (L.ex) h += sec('Bài mẫu', `<p class="mut small">Đọc đề, tự làm bước tiếp theo ra giấy rồi mới bấm hiện.</p>` + L.ex.map(exCard).join(''), 's-ex');
+  if (L.after) h += L.after.map(b => sec(b.h, `<div class="blk">${b.html}</div>`)).join('');
   if (L.practice) h += sec('Tự giải', practiceCard(L.practice));
   if (L.traps) h += sec('Bẫy hay mất điểm', `<ul class="traps">${lis(L.traps)}</ul>`, 's-tr');
   if (L.gen) h += sec('Luyện ngay', `<p class="mut small">Mỗi lần là một đề mới. Đúng hết các ý 3 bài liên tiếp, không mở lời giải trước, là thành thạo.</p><div class="card pw" id="pw"></div>`, 's-pw');
-  if (L.mcq) h += sec('Trắc nghiệm tình huống', MCQ.filter(q => q.tag === L.mcq).map(mcqCard).join(''), 's-mcq');
+  if (L.mcq) h += sec(L.learn ? 'Tự kiểm tra cả bài' : 'Trắc nghiệm tình huống', MCQ.filter(q => q.tag === L.mcq).map(mcqCard).join(''), 's-mcq');
   if (L.open) h += sec('Tình huống tự luận', OPEN.map(openCard).join(''));
   h += `<div class="lesson-end">${doneBtn(id)}${nx ? `<a class="btn block" href="#bai-${nx}">Bài tiếp: ${LESSONS[nx].t} →</a>` : '<a class="btn block" href="#de">Làm đề thử →</a>'}</div>`;
   app.innerHTML = h;
@@ -251,6 +256,24 @@ function exCard(e) {
     <ol class="ex-s">${e.s.map(s => `<li hidden>${s}</li>`).join('')}</ol>
     <div class="row ex-b"><button class="btn pri" data-x="step">Hiện bước 1/${e.s.length}</button><button class="btn ghost" data-x="all">Hiện hết</button></div>
   </div>`;
+}
+
+/* Bài lý thuyết: mỗi ý = hiểu nôm na → ví dụ → viết vào bài thi → tự hỏi */
+const para = s => /^\s*</.test(s) ? s : `<p>${s}</p>`;
+function ideaSec(y, i) {
+  const eg = y.eg ? `<div class="eg"><span class="lab">Ví dụ</span>${para(y.eg)}</div>` : '';
+  const more = y.more ? `<div class="blk">${y.more}</div>` : '';
+  return `<section class="sec idea" id="y${i + 1}"><h2><span class="y-n" aria-hidden="true">${i + 1}</span><span>${y.h}</span></h2>` +
+    (y.say ? `<div class="say"><span class="lab">Hiểu nôm na</span>${para(y.say)}</div>` : '') +
+    (y.egFirst ? eg + more : more + eg) +
+    (y.book ? `<div class="book"><span class="lab">Viết vào bài thi</span>${para(y.book)}</div>` : '') +
+    (y.use ? `<p class="use"><span class="lab">Dùng để giải thích</span>${y.use}</p>` : '') +
+    (y.check ? `<details class="chk"><summary><span class="lab">Tự hỏi</span>${y.check[0]}</summary><div class="ans"><span class="lab">Trả lời</span>${para(y.check[1])}</div></details>` : '') +
+    '</section>';
+}
+function mapRow(id, i, here) {
+  const L = LESSONS[id], done = !!S.ls[id];
+  return `<a class="li${here ? ' here' : ''}" href="#bai-${id}"><span class="ic${done ? ' done' : ''}">${done ? '<i class="tick" title="Đã học xong"></i>' : i + 1}</span><span class="tx"><b>${L.mq || L.t}</b><small>${here ? 'Bạn đang ở bài này · ' : ''}${L.ma || ''} · ${L.time}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
 }
 
 function practiceCard(p) {

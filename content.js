@@ -21,7 +21,7 @@ const EXAM = {
     { n: 'Câu 1', pts: '≈2đ', sure: true, pr: 3, pen: 'chắc chắn có', title: 'Lý thuyết tình huống', ch: 'Trọng tâm Chương 1',
       types: ['Chọn cơ sở giá trị: thị trường, đầu tư, hoạt động kinh doanh, thanh lý…', 'Chọn phương pháp và giải thích vì sao không dùng phương pháp khác', 'Vận dụng nguyên tắc định giá, các yếu tố ảnh hưởng giá trị DN', 'Phân biệt giá trị và giá cả'],
       ex: 'Câu mẫu thầy/cô đưa: “DN lỗ 3 năm liên tiếp, dự kiến giải thể. Nên định giá theo cơ sở giá trị nào? Vì sao không nên dùng P/E?” Đề 2025: Câu 1 = 3đ, lấy từ danh sách câu hỏi ôn tập (năm nay đổi sang tình huống).',
-      lessons: ['c1khung', 'c1coso', 'c1pp', 'c1nt', 'c1luyen'] },
+      lessons: ['c1goc', 'c1coso', 'c1nt', 'c1yt', 'c1pp', 'c1khung', 'c1luyen'] },
     { n: 'Câu 2', pts: '≈2đ', sure: false, hot: true, pr: 2, pen: 'ra cả 2 đề', title: 'Bài tập ngắn: tài sản thuần (ANC)', ch: 'Chương 3 · đã ra 2/2 đề 2025',
       types: ['Đánh giá lại phải thu (0%, bán cho công ty mua bán nợ), hàng tồn kho, TSCĐ', 'Lợi thế quyền thuê, tài sản cho thuê (niên kim)', 'Chứng khoán theo giá thị trường; TS vô hình lạc hậu về 0', 'Khoản nợ không phải trả'],
       ex: 'Cả Đề 02 và Đề 04 (2025) đều có câu ANC 3 điểm. Kèm theo có thể là lợi thế kinh doanh NĐ59.',
@@ -41,8 +41,8 @@ const EXAM = {
 const PLAN = [
   { d: '2026-12-17', from: '07:30', to: '09:45', t: 'Câu 4: CAPM · FCFE từ báo cáo lưu chuyển tiền tệ · FCFE/FCFF · chiết khấu nhiều giai đoạn', ls: ['nen', 'lctt', 'fcf', 'dcf'] },
   { d: '2026-12-17', from: '10:00', to: '12:00', t: 'Câu 2: ANC + NĐ59, rồi làm lại 2 đề thật 2025 (bấm giờ Câu 2 và Câu 3)', ls: ['anc', 'nd59'], mock: ['t04', 't02'] },
-  { d: '2026-12-17', from: '13:30', to: '15:00', t: 'Câu 1: lý thuyết tình huống (khung 4 bước, cơ sở giá trị, chọn phương pháp)', ls: ['c1khung', 'c1coso', 'c1pp', 'c1nt', 'c1luyen'] },
-  { d: '2026-12-17', from: '15:15', to: '17:45', t: 'Câu 3: Gordon · cổ tức nhiều giai đoạn · P/E–P/B · P/E hợp lý', ls: ['gordon', 'ddm', 'pepb', 'pegordon'] },
+  { d: '2026-12-17', from: '13:30', to: '15:15', t: 'Câu 1: lý thuyết Chương 1 từ đầu (DN, giá trị, cơ sở giá trị, nguyên tắc, yếu tố, phương pháp), rồi khung trả lời và luyện tình huống', ls: ['c1goc', 'c1coso', 'c1nt', 'c1yt', 'c1pp', 'c1khung', 'c1luyen'] },
+  { d: '2026-12-17', from: '15:30', to: '17:45', t: 'Câu 3: Gordon · cổ tức nhiều giai đoạn · P/E–P/B · P/E hợp lý', ls: ['gordon', 'ddm', 'pepb', 'pegordon'] },
   { d: '2026-12-17', from: '19:30', to: '21:00', t: 'Bài tổng hợp kiểu Vĩnh Ninh (dự phòng cho Câu 4) · WACC · tiền tệ', ls: ['tonghop', 'wacc', 'tvm'] },
   { d: '2026-12-17', from: '21:00', to: '22:45', t: 'Đề dự đoán 1: bấm giờ 90′, tự chấm. Ngủ trước 23h.', mock: 'd1' },
   { d: '2026-12-18', from: '06:30', to: '08:30', t: 'Thẻ nhớ (công thức, bẫy, lý thuyết) · đọc lời giải Đề dự đoán 2', mock: 'd2', cards: true },
@@ -58,15 +58,15 @@ const TRACKS = [
     why: 'Cơ học, gần như chắc chắn có. Ăn trọn điểm nếu không sót điều chỉnh nào.',
     lessons: ['anc', 'nd59'] },
   { id: 'c1', name: 'Câu 1 · Lý thuyết tình huống', short: 'Câu 1', pts: '≈2 điểm · chắc chắn có',
-    why: 'Chắc chắn có và học nhanh: khoảng 1,5 giờ là có khung viết được mọi tình huống. Sáng thứ Sáu lướt lại thẻ “Lý thuyết Ch1”.',
-    lessons: ['c1khung', 'c1coso', 'c1pp', 'c1nt', 'c1luyen'] },
+    why: 'Chắc chắn có. Học từ đầu theo thứ tự: 5 bài lý thuyết ngắn (mỗi ý có giải thích đời thường, ví dụ, câu viết vào bài), rồi bài ghép khung trả lời và luyện tình huống. Sáng thứ Sáu lướt lại thẻ “Lý thuyết Ch1”.',
+    lessons: ['c1goc', 'c1coso', 'c1nt', 'c1yt', 'c1pp', 'c1khung', 'c1luyen'] },
   { id: 'c3', name: 'Câu 3 · Bài ngắn còn lại', short: 'Câu 3', pts: '≈2 điểm · chưa rõ dạng',
     why: 'Chưa rõ dạng nên học sau cùng. Cổ tức và P/E–P/B học trước, vì đó cũng là phương án dự phòng nếu Câu 4 không ra FCFE.',
     lessons: ['gordon', 'ddm', 'pepb', 'pegordon', 'tonghop', 'wacc', 'tvm', 'risk'] }
 ];
 
 /* Thứ tự "Học tiếp" = thứ tự ưu tiên = thứ tự trong lịch */
-const ORDER = ['nen', 'lctt', 'fcf', 'dcf', 'anc', 'nd59', 'c1khung', 'c1coso', 'c1pp', 'c1nt', 'c1luyen', 'gordon', 'ddm', 'pepb', 'pegordon', 'tonghop', 'wacc', 'tvm', 'risk'];
+const ORDER = ['nen', 'lctt', 'fcf', 'dcf', 'anc', 'nd59', 'c1goc', 'c1coso', 'c1nt', 'c1yt', 'c1pp', 'c1khung', 'c1luyen', 'gordon', 'ddm', 'pepb', 'pegordon', 'tonghop', 'wacc', 'tvm', 'risk'];
 
 /* ---------------- Bài học ---------------- */
 const LESSONS = {
@@ -414,73 +414,249 @@ const LESSONS = {
     ]
   },
 
-  c1khung: {
-    t: 'Khung 4 bước cho câu tình huống', time: '20′', mcq: 'khung',
-    why: 'Câu 1 không hỏi học thuộc. Có khung trả lời thì tình huống nào cũng viết được đủ ý.',
-    blocks: [
-      { h: 'Giám khảo chấm gì', html: '<ul><li>Gọi đúng tên khái niệm: cơ sở giá trị, phương pháp, nguyên tắc.</li><li>Gắn với đặc điểm cụ thể của tình huống: lỗ hay lãi, có cổ tức không, quy mô, TS hữu hình hay vô hình, có niêm yết không, mục đích định giá.</li><li>Giải thích “vì sao” và loại trừ phương án không phù hợp.</li></ul>' },
-      { h: 'Khung 4 bước', html: '<ol class="steps"><li><b>Mục đích và chủ thể.</b> Ai định giá, để làm gì: mua bán, sáp nhập, cổ phần hóa, thế chấp, giải thể, đầu tư thiểu số hay kiểm soát? DN còn hoạt động liên tục không?</li><li><b>Cơ sở giá trị.</b> Thị trường (giao dịch tự nguyện, DN hoạt động bình thường) hay phi thị trường (thanh lý, đầu tư, đang sử dụng, bảo hiểm, tính thuế)?</li><li><b>Phương pháp.</b> Chọn PP chính và giải thích bằng điều kiện áp dụng; nói rõ vì sao không dùng các PP khác.</li><li><b>Nguyên tắc / yếu tố.</b> Gắn 1–2 nguyên tắc hoặc yếu tố ảnh hưởng, rồi kết luận một câu (có thể: “dùng PP X là chính, PP Y để kiểm tra”).</li></ol>' },
-      { h: 'Mẫu câu', html: '<ul><li>“Mục đích định giá là … nên cơ sở giá trị phù hợp là …, vì …”</li><li>“Nên dùng phương pháp … vì DN có đặc điểm … (đúng điều kiện áp dụng: …).”</li><li>“Không nên dùng … vì …”</li><li>“Theo nguyên tắc …, …”</li></ul>' },
-      { h: 'Câu lý thuyết đã ra năm 2025 (3đ)', html: '<p>Năm 2025 hỏi thẳng câu ôn tập; năm nay chuyển sang tình huống nhưng vẫn dùng đúng các ý này để lập luận.</p><ul><li><b>Đề 04:</b> (a) Khái niệm, đặc trưng DN. (b) Các cách tiếp cận xây dựng phương pháp; thẩm định viên dựa trên cơ sở nào để chọn phương pháp?</li><li><b>Đề 02:</b> (a) Cơ sở lý luận, nội dung, ưu nhược, điều kiện áp dụng của PP FCFE (xem bài “Chiết khấu FCFE”). (b) Cách xác định P/E, P/B (xem bài “P/E, P/B”).</li></ul><p><b>Dàn ý Đề 04:</b> (a) DN là tổ chức kinh tế có tên riêng, tài sản, trụ sở, đăng ký kinh doanh (Luật DN 2014), nhằm sinh lời. Đặc trưng: giống hàng hóa (giá theo cung cầu, có giá thực và giá ảo); mỗi DN là một tài sản duy nhất; là thực thể hoạt động (giá trị gồm tài sản và các mối quan hệ); hoạt động vì lợi nhuận. (b) 3 cách tiếp cận: chi phí → PP tài sản; thu nhập → PP chiết khấu; thị trường → PP so sánh. Cơ sở chọn: đặc điểm DN, độ tin cậy và khả năng sử dụng tài liệu, mục đích định giá; không PP nào chính xác tuyệt đối, PP khác để kiểm tra, thực tế kết hợp và lấy bình quân trọng số.</p>' }
-    ],
-    ex: [
-      { h: 'Câu mẫu thầy/cô đưa', q: 'DN lỗ 3 năm liên tiếp và dự kiến giải thể. Nên định giá theo cơ sở giá trị nào? Vì sao không nên dùng P/E?',
-        s: ['<b>Mục đích:</b> DN dự kiến giải thể → định giá để bán tài sản, thanh toán nợ. DN không còn hoạt động liên tục.',
-          '<b>Cơ sở giá trị:</b> phi thị trường, cụ thể là <b>giá trị thanh lý</b>: tài sản bán riêng lẻ, trong thời gian ngắn, giá thường thấp hơn giá trị thị trường. Không dùng giá trị thị trường vì giả định hoạt động liên tục và giao dịch bình thường không còn đúng.',
-          '<b>Phương pháp:</b> tài sản thuần, đánh giá tài sản theo giá có thể bán được (giá thanh lý) rồi trừ nợ phải trả. Slide Ch3: PP này áp dụng được cho DN thua lỗ, thiếu căn cứ xác định thu nhập tương lai.',
-          '<b>Không dùng P/E vì:</b> (1) lỗ → EPS âm → P/E âm, vô nghĩa; (2) P/E định giá dựa trên lợi nhuận và giả định DN tiếp tục hoạt động, trong khi DN giải thể không còn lợi nhuận tương lai (nguyên tắc dự kiến lợi ích tương lai: lợi ích chỉ còn là tiền bán tài sản); (3) khó tìm DN so sánh tương đồng.',
-          '<b>Mở rộng (thêm điểm):</b> cũng không dùng DDM, FCFE/FCFF vì không còn cổ tức, dòng tiền từ hoạt động kinh doanh trong tương lai.'] }
+  c1goc: {
+    t: 'Bắt đầu từ số 0: doanh nghiệp, giá trị, định giá', time: '15′', mcq: 'goc', map: true,
+    mq: 'Doanh nghiệp, giá trị, giá cả là gì? Định giá để làm gì?', ma: 'Nền tảng · mục đích định giá',
+    why: 'Bài mở đầu, không cần biết gì trước. Mỗi ý đi theo 4 bước: hiểu nôm na → ví dụ đời thường → câu chữ để viết vào bài thi → tự hỏi một câu.',
+    learn: [
+      { k: 'Doanh nghiệp', h: 'Doanh nghiệp là gì?',
+        say: 'Doanh nghiệp (viết tắt DN) là một tổ chức làm ăn để kiếm lời: có tên, có tài sản, có trụ sở, đăng ký kinh doanh với Nhà nước, rồi sản xuất hoặc bán hàng hóa, dịch vụ cho khách để có lợi nhuận.',
+        eg: 'Bạn mở quán cà phê và đăng ký thành công ty: có tên công ty, có máy pha và bàn ghế (tài sản), có địa chỉ (trụ sở), bán cà phê để có lãi. Quán đó là một DN.',
+        book: 'Theo Luật DN 2014, DN là tổ chức kinh tế có tên riêng, có tài sản, có trụ sở giao dịch ổn định, được đăng ký kinh doanh theo quy định của pháp luật nhằm mục đích thực hiện các hoạt động kinh doanh. Theo IVSC, DN là một tổ chức thương mại, công nghiệp, dịch vụ hay đầu tư đang theo đuổi một hoạt động kinh tế. Từ đó rút ra: <b>DN là một tổ chức kinh tế thực hiện các hoạt động sản xuất, cung ứng hàng hóa cho người tiêu dùng thông qua thị trường nhằm mục đích sinh lời.</b>',
+        check: ['DN hoạt động nhằm mục đích gì? Vì sao ý này quan trọng khi định giá?', 'Nhằm sinh lời. Người ta sở hữu DN để có lợi nhuận, nên giá trị DN phụ thuộc lợi nhuận DN làm ra trong tương lai.'] },
+      { k: '4 đặc trưng', h: '4 đặc trưng của doanh nghiệp',
+        say: 'DN cũng được mua bán như một món hàng, nhưng là món hàng đặc biệt. 4 đặc trưng cho biết DN giống và khác món hàng thường ở đâu. Mỗi đặc trưng kéo theo một hệ quả khi định giá (dòng có mũi tên): viết cả hệ quả mới đủ điểm.',
+        more: `<div class="dl">
+          <div><b>1. Giống hàng hóa thông thường</b><span>DN cũng được mua, bán, sáp nhập, chia nhỏ. Giá lên xuống theo cung cầu và cạnh tranh. Có giá thực và giá ảo: giá giao dịch có lúc sát giá trị thật, có lúc bị đẩy lệch khỏi nó.</span><span class="so">→ Dùng được các kỹ thuật định giá thông thường cho DN.</span></div>
+          <div><b>2. Mỗi DN là một tài sản duy nhất</b><span>Không có hai DN giống hệt nhau: quy mô, tài sản, vị trí, bộ máy quản lý, môi trường đều khác.</span><span class="so">→ So sánh với DN khác (như P/E, P/B) chỉ có tính tham chiếu.</span></div>
+          <div><b>3. Là một thực thể đang hoạt động</b><span>DN không phải một kho đồ. Ngoài tài sản còn có các mối quan hệ: khách hàng, nhà cung cấp, đội ngũ, uy tín.</span><span class="so">→ Định giá cả giá trị tài sản lẫn giá trị các mối quan hệ.</span></div>
+          <div><b>4. Hoạt động vì lợi nhuận</b><span>Người ta mua DN vì lợi nhuận nó sẽ đem lại.</span><span class="so">→ Giá trị DN tùy thuộc độ lớn của lợi nhuận tương lai.</span></div></div>`,
+        eg: 'Đặc trưng 3: hai quán cà phê có máy móc, bàn ghế như nhau, cùng khoảng 500 triệu. Quán ở góc phố đẹp, đông khách quen được trả 1,2 tỷ; quán trong hẻm vắng chỉ được trả gần 500 triệu. Phần chênh là giá trị của vị trí, khách quen, uy tín.',
+        book: 'DN có 4 đặc trưng: (1) giống hàng hóa thông thường: giá thay đổi theo cung cầu, cạnh tranh, có giá thực và giá ảo, nên vận dụng được kỹ thuật định giá thông thường cho DN; (2) mỗi DN là một tài sản duy nhất, nên kỹ thuật so sánh các DN chỉ có tính tham chiếu; (3) DN là tổ chức kinh tế và là một thực thể hoạt động: giá trị DN thể hiện ở giá trị tài sản và các mối quan hệ, nên phải định giá trên cả hai; (4) DN hoạt động vì lợi nhuận, nên giá trị DN tùy thuộc độ lớn của lợi nhuận tương lai.',
+        check: ['Vì sao định giá bằng cách so sánh với DN khác (P/E, P/B) chỉ cho kết quả tham khảo?', 'Vì mỗi DN là một tài sản duy nhất: không có DN nào giống hệt DN cần định giá.'] },
+      { k: 'Giá trị', h: 'Giá trị doanh nghiệp là gì?', egFirst: true,
+        say: 'Giá trị của một thứ là số tiền tương ứng với lợi ích nó mang lại cho người sở hữu. Với DN, lợi ích đó là thu nhập DN đem về cho chủ sở hữu (lợi nhuận, cổ tức, dòng tiền). DN càng kiếm được nhiều tiền trong tương lai thì càng đáng giá.',
+        eg: 'Ví dụ trong slide: hai vợ chồng xây căn nhà hết 6 tỷ và mua bảo hiểm cháy 5,5 tỷ. Khi ly hôn, tòa định giá căn nhà 5 tỷ. Một nhà đầu tư sẵn sàng trả 6,5 tỷ. Vậy căn nhà đáng bao nhiêu? Con số nào cũng có lý: cùng một căn nhà, mỗi người, mỗi mục đích cho một con số. Vì thế định giá luôn phải hỏi trước: cho ai, để làm gì, vào lúc nào.',
+        more: '<p><b>4 đặc điểm của giá trị</b> (nhìn lại căn nhà là nhớ):</p><ul><li><b>Đo bằng tiền.</b></li><li><b>Gắn với một thời điểm:</b> lúc khác có thể ra giá trị khác.</li><li><b>Gắn với chủ thể:</b> cùng một tài sản, người khác nhau thấy giá trị khác nhau (nhà đầu tư thấy 6,5 tỷ, tòa định 5 tỷ).</li><li><b>Chịu tác động của 2 nhóm nhân tố:</b> công dụng của tài sản và khả năng khai thác của chủ thể.</li></ul>',
+        book: 'Giá trị của một tài sản là biểu hiện bằng tiền về những lợi ích mà tài sản đó mang lại cho chủ thể nào đó tại một thời điểm nhất định. Với DN, chủ thể là các nhà đầu tư, những người sở hữu DN; lợi ích là thu nhập DN mang lại trong quá trình hoạt động kinh doanh. Vậy: <b>giá trị DN là biểu hiện bằng tiền về các khoản thu nhập mà DN mang lại cho nhà đầu tư trong quá trình hoạt động kinh doanh tại một thời điểm nhất định.</b>',
+        check: ['Một giám đốc giỏi thấy cùng một DN đáng giá hơn so với người khác thấy. Đặc điểm nào của giá trị giải thích điều này?', 'Giá trị gắn với chủ thể và phụ thuộc khả năng khai thác của chủ thể: người khai thác giỏi hơn thu được nhiều lợi ích hơn.'] },
+      { k: 'Giá trị ≠ giá cả', h: 'Giá trị khác giá cả', egFirst: true,
+        say: 'Giá cả là con số đã xảy ra trong một vụ mua bán cụ thể: người bán hỏi bao nhiêu, người mua trả bao nhiêu. Giá trị là con số ta ước tính xem DN đáng bao nhiêu, và nó vẫn tồn tại kể cả khi không có ai mua bán.',
+        eg: 'Bạn bán chiếc xe máy cũ. Thợ xem xe nói “xe này đáng khoảng 15 triệu”: đó là giá trị (ước tính). Bạn cần tiền gấp nên bán cho hàng xóm 12 triệu: đó là giá cả (dữ kiện của vụ bán). Hai con số lệch nhau là bình thường. Cổ phiếu cũng vậy: giá trên sàn là giá cả, con số nhà phân tích tính ra là giá trị.',
+        more: `<div class="cmp">
+          <div class="cmp-r cmp-h"><b>Giá trị</b><b>Giá cả</b></div>
+          <div class="cmp-r"><span>Bản chất</span><p>Một sự ước tính</p><p>Một dữ kiện thực tế</p></div>
+          <div class="cmp-r"><span>Cần có mua bán không?</span><p>Không: vẫn tồn tại khi không có giao dịch</p><p>Có: gắn với một thương vụ cụ thể</p></div>
+          <div class="cmp-r"><span>Căn cứ</span><p>Thu nhập DN mang lại cho nhà đầu tư</p><p>Số tiền được yêu cầu, đưa ra hoặc thực trả</p></div>
+          <div class="cmp-r"><span>Ví dụ xe máy</span><p>15 triệu thợ ước tính</p><p>12 triệu bán thật</p></div></div>`,
+        book: 'Giá trị DN là một khái niệm cơ bản, được đo bằng độ lớn các khoản thu nhập mà DN có thể mang lại cho nhà đầu tư; vẫn tồn tại ngay cả khi không có việc mua bán, chuyển nhượng; chỉ là sự ước tính mức giá có khả năng cao nhất sẽ được chấp nhận trong một thương vụ mua bán, sáp nhập, hợp nhất, chia nhỏ DN tại một thời điểm nhất định. Giá cả DN là số tiền được yêu cầu, được đưa ra hoặc được trả cho một DN trong một thương vụ nhất định: đó là một dữ kiện thực tế.',
+        check: ['Một DN gia đình chưa từng được rao bán. DN đó có giá trị không? Có giá cả không?', 'Có giá trị: DN vẫn tạo ra thu nhập cho chủ, và giá trị tồn tại cả khi không có mua bán. Chưa có giá cả: giá cả chỉ xuất hiện khi có một thương vụ cụ thể.'] },
+      { k: 'Định giá', h: 'Định giá doanh nghiệp là gì, để làm gì?',
+        say: 'Định giá DN là ước tính DN đáng bao nhiêu tiền, vào một thời điểm, cho một mục đích cụ thể, bằng phương pháp phù hợp. Kết quả là một con số kèm lập luận, không phải giá bán chắc chắn.',
+        more: '<p><b>Ai cần biết giá trị DN:</b> chính DN, Nhà nước, nhà đầu tư, ngân hàng và người cho vay, các nhà phân tích, môi giới, chuyên gia.</p><p><b>Định giá để làm gì</b> (ý nghĩa của định giá, cũng chính là các mục đích định giá):</p><ol><li>Làm cơ sở mua bán, sáp nhập, hợp nhất, chia nhỏ DN.</li><li>Giúp nhà quản trị ra quyết định kinh doanh và tài chính.</li><li>Đánh giá uy tín kinh doanh, khả năng tài chính và tín dụng (ví dụ ngân hàng xét cho vay).</li><li>Phục vụ nhu cầu pháp lý và quản lý kinh tế vĩ mô.</li></ol><p class="note">Nhớ chuỗi này, nó là xương sống của Câu 1: <b>mục đích → cơ sở giá trị → phương pháp</b>. Mục đích khác thì cơ sở giá trị khác, phương pháp cũng khác.</p>',
+        book: 'Định giá DN là việc ước tính giá trị của DN hay lợi ích của DN, bao gồm giá trị hiện hữu và giá trị tiềm năng, tại một thời điểm nhất định, trên cơ sở giá cả thị trường, theo một mục đích nhất định, bằng cách sử dụng các phương pháp phù hợp.',
+        check: ['Trong khái niệm định giá DN, cụm từ nào giải thích vì sao căn nhà có 4 con số khác nhau?', '“Theo một mục đích nhất định”: bảo hiểm, chia tài sản khi ly hôn, đầu tư là những mục đích khác nhau (của những chủ thể khác nhau), nên ra những con số khác nhau.'] }
     ]
   },
 
   c1coso: {
-    t: 'Cơ sở giá trị · giá trị và giá cả', time: '20′', mcq: 'coso',
-    why: 'Câu mẫu của thầy/cô hỏi đúng “cơ sở giá trị”. Phải phân biệt được thị trường và phi thị trường.',
-    blocks: [
-      { h: 'Giá trị và giá cả (slide Ch1)', html: '<ul><li><b>Giá trị DN</b>: biểu hiện bằng tiền về các khoản thu nhập DN mang lại cho nhà đầu tư, tại một thời điểm nhất định. Đó là một sự ước tính, và tồn tại kể cả khi không có mua bán.</li><li><b>Giá cả</b>: số tiền được yêu cầu, đưa ra hoặc thực trả cho DN trong một thương vụ cụ thể. Đó là một dữ kiện thực tế.</li><li>Giá trị có 4 đặc điểm: đo bằng tiền; gắn với một thời điểm; gắn với chủ thể (cùng tài sản, chủ thể khác nhau thì giá trị khác nhau); chịu tác động của công dụng tài sản và khả năng khai thác của chủ thể.</li></ul>' },
-      { h: 'Ví dụ căn nhà (slide Ch1)', html: '<p>Xây hết 6 tỷ; bảo hiểm 5,5 tỷ; tòa chia tài sản xác định 5 tỷ; nhà đầu tư sẵn sàng trả 6,5 tỷ. Không con số nào “sai”: mỗi con số là giá trị theo một <b>mục đích và cơ sở</b> khác nhau (chi phí, bảo hiểm, pháp lý, đầu tư). Vì vậy phải xác định mục đích trước khi định giá.</p>' },
-      { h: '5 cơ sở giá trị (bài giảng PTIT, mục 1.3.1)', html: '<div class="dl"><div><b>Giá trị thị trường</b> (giá trị công bằng trên thị trường)<span>Người mua sẵn sàng mua, người bán sẵn sàng bán, giao dịch công khai, hai bên đủ thông tin, hành động khôn ngoan, không chịu sức ép. Là cơ sở quan trọng nhất; mặc định dùng nếu khách hàng không có yêu cầu đặc biệt.</span></div><div><b>Giá trị đầu tư</b><span>Giá trị đối với một nhà đầu tư (nhóm nhà đầu tư) cụ thể theo mục tiêu riêng, dựa trên kỳ vọng của họ. Mang tính chủ quan; có thể cao hơn hoặc thấp hơn giá trị thị trường (ví dụ bên mua có cộng hưởng).</span></div><div><b>Giá trị hoạt động kinh doanh</b> (hoạt động liên tục)<span>Giá trị DN kỳ vọng tiếp tục kinh doanh mãi mãi; ngược với giả thiết thanh lý; thường cao hơn giá trị thanh lý.</span></div><div><b>Giá trị thanh lý</b><span>Giá trị ước tính khi bán DN không còn tiếp tục hoạt động. TS vô hình (lợi thế thương mại) gần như bằng 0; trừ chi phí thanh lý: phí bán, hoa hồng, thuế, chi phí kết thúc hoạt động, lỗ giá trị hàng tồn kho.</span></div><div><b>Giá trị công bằng</b><span>Giá chuẩn do pháp luật quy định, áp dụng trong những trường hợp giao dịch nhất định (phải nói rõ hoàn cảnh áp dụng).</span></div></div><p class="note">Giá trị thị trường và phi thị trường: ngoài giá trị thị trường, các cơ sở còn lại (đầu tư, thanh lý…) là giá trị phi thị trường.</p>' }
-    ]
-  },
-
-  c1pp: {
-    t: 'Chọn phương pháp: ưu, nhược, điều kiện áp dụng', time: '25′', mcq: 'pp',
-    why: 'Lõi của Câu 1: “nên dùng PP nào, vì sao không dùng PP kia”. Lý do lấy từ điều kiện áp dụng trong slide.',
-    blocks: [
-      { h: 'Chọn nhanh theo tình huống', html: '<div class="dt"><div class="dt-s">DN lỗ, sắp giải thể</div><div class="dt-r">Thanh lý → <b>tài sản thuần</b> theo giá bán được</div><div class="dt-x">Không dùng: P/E (EPS âm), DDM/DCF (không còn thu nhập tương lai)</div></div>' +
-          '<div class="dt"><div class="dt-s">DN nhỏ, ít TS, chiến lược không rõ, thiếu số liệu dự báo</div><div class="dt-r"><b>Tài sản thuần</b></div><div class="dt-x">DCF khó: không có căn cứ dự báo dòng tiền</div></div>' +
-          '<div class="dt"><div class="dt-s">Nhà đầu tư thiểu số mua ít CP niêm yết, DN trả cổ tức ổn định</div><div class="dt-r"><b>DDM</b>, tham khảo P/E</div><div class="dt-x">Thiểu số không kiểm soát dòng tiền, chỉ nhận cổ tức</div></div>' +
-          '<div class="dt"><div class="dt-s">Nhà đầu tư mua quyền kiểm soát (≥ 51%), M&A</div><div class="dt-r"><b>FCFF/FCFE</b>; có cộng hưởng → giá trị đầu tư</div><div class="dt-x">DDM không phù hợp: chính sách cổ tức do bên mua quyết định</div></div>' +
-          '<div class="dt"><div class="dt-s">DN tăng trưởng, lỗ, không trả cổ tức (công nghệ)</div><div class="dt-r"><b>FCFE/FCFF nhiều giai đoạn</b></div><div class="dt-x">Không P/E (EPS âm), không DDM (không cổ tức), không P/B, ANC (TS vô hình lớn)</div></div>' +
-          '<div class="dt"><div class="dt-s">Ngân hàng, công ty tài chính, bảo hiểm</div><div class="dt-r"><b>P/B</b> (TS thanh khoản cao), DDM</div><div class="dt-x">ANC, FCFF khó tách dòng tiền nợ</div></div>' +
-          '<div class="dt"><div class="dt-s">DN có thương hiệu mạnh, yếu tố vô hình cao</div><div class="dt-r">ANC <b>+ goodwill</b>, hoặc DCF</div><div class="dt-x">ANC đơn thuần bỏ qua yếu tố phi vật chất → định giá thấp</div></div>' +
-          '<div class="dt"><div class="dt-s">Cổ phần hóa DN 100% vốn nhà nước</div><div class="dt-r"><b>ANC + lợi thế kinh doanh (NĐ59)</b></div><div class="dt-x">Theo quy định; lợi thế = ANC × (ROE bq − ROE ngành)</div></div>' +
-          '<div class="dt"><div class="dt-s">EPS âm hoặc biến động mạnh</div><div class="dt-r"><b>P/B</b> (P/S chỉ tham khảo)</div><div class="dt-x">P/E không dùng được</div></div>' +
-          '<div class="dt"><div class="dt-s">DCF ra giá trị thấp hơn giá trị tài sản hữu hình</div><div class="dt-r">Dùng <b>tài sản thuần</b></div><div class="dt-x">Bán tài sản thu được nhiều hơn tiếp tục kinh doanh (sử dụng tốt nhất)</div></div>' },
-      { h: 'Ưu, nhược, điều kiện (theo slide)', html: '<details class="acc"><summary>Tài sản thuần (Ch3)</summary><p><b>Ưu:</b> chỉ ra giá trị các tài sản cụ thể; chỉ ra thu nhập tối thiểu chủ sở hữu nhận được.</p><p><b>Nhược:</b> đánh giá DN ở trạng thái tĩnh; không cho biết triển vọng sinh lời; bỏ qua phần lớn yếu tố phi vật chất; có khi quá phức tạp.</p><p><b>Áp dụng:</b> DN nhỏ, ít TS, chiến lược không rõ, thiếu căn cứ xác định thu nhập; DN nhiều TS hữu hình; DN đang thua lỗ; khi DCF ra thấp hơn giá trị TS hữu hình.</p></details>' +
-          '<details class="acc"><summary>Định lượng goodwill (Ch3)</summary><p><b>Ưu:</b> bù trừ sai sót khi đánh giá lại tài sản thuần.</p><p><b>Nhược:</b> mang cả nhược điểm của PP tài sản lẫn PP chiết khấu; GW dao động rất mạnh khi r thay đổi nhỏ.</p><p><b>Áp dụng:</b> PP duy nhất xác định giá trị TS vô hình; DN có yếu tố vô hình cao.</p></details>' +
-          '<details class="acc"><summary>Chiết khấu cổ tức – DDM (Ch4)</summary><p><b>Ưu:</b> tiếp cận trực tiếp thu nhập dưới dạng cổ tức; phù hợp quan điểm nhà đầu tư thiểu số; hợp DN có chứng khoán giao dịch trên thị trường.</p><p><b>Nhược:</b> dự báo cổ tức khó; giả định DN tồn tại mãi mãi; không dùng được khi DN không phát hành cổ phiếu; kết quả biến động mạnh theo tham số.</p></details>' +
-          '<details class="acc"><summary>Chiết khấu dòng tiền thuần – FCFE/FCFF (Ch4)</summary><p><b>Ưu:</b> góc nhìn nhà đầu tư đa số; đánh giá DN ở trạng thái động; tốt hơn DDM khi không xác định được mức cổ tức hợp lý.</p><p><b>Nhược:</b> khó dự báo i, n, khấu hao, lợi nhuận, vốn đầu tư; DN nhỏ, không có chiến lược rõ thì khó áp dụng; đòi hỏi năng lực thẩm định dự án; cần nhiều thông tin tin cậy.</p></details>' +
-          '<details class="acc"><summary>P/E (Ch5)</summary><p><b>Ưu:</b> nhanh hơn chiết khấu dòng tiền; theo tín hiệu thị trường.</p><p><b>Nhược:</b> bỏ qua rủi ro, tăng trưởng, dòng tiền; kết quả có thể không chính xác.</p><p><b>Áp dụng:</b> các DN trong ngành so sánh được và thị trường tương đối chính xác; thường lấy P/E bình quân 3–5 DN cùng ngành, quy mô tương tự. EPS phải dương.</p></details>' +
-          '<details class="acc"><summary>P/B (Ch5)</summary><p><b>Ưu:</b> đơn giản; dùng khi EPS âm; BV ổn định hơn EPS; hợp ngân hàng, tài chính, bảo hiểm, công ty đầu tư; dùng cho DN không còn tiếp tục hoạt động.</p><p><b>Nhược:</b> không hợp DN dịch vụ; so sánh dễ nhầm do khác biệt chính sách kế toán.</p><p><b>Áp dụng:</b> DN tập trung vốn cao, công ty tài chính; ít ý nghĩa với DN dịch vụ, công nghệ, nhiều yếu tố vô hình.</p></details>' },
-      { h: 'Kết luận slide Ch1 (nên viết vào bài)', html: '<p>Không có phương pháp nào chính xác tuyệt đối, chỉ có phương pháp thích hợp nhất, tùy đặc điểm DN, độ tin cậy của thông tin và mục đích định giá. Các phương pháp khác dùng để kiểm tra kết quả. Thực tế thường kết hợp nhiều phương pháp, lấy bình quân theo trọng số.</p><p>Kết quả PP so sánh chỉ để tham khảo vì mỗi DN là một tài sản duy nhất.</p>' }
+    t: 'Cơ sở giá trị: định giá trong hoàn cảnh nào?', time: '12′', mcq: 'coso',
+    mq: 'Định giá trong hoàn cảnh nào, cho ai?', ma: 'Cơ sở giá trị',
+    why: 'Câu mẫu của thầy/cô hỏi đúng ý này: “nên định giá theo cơ sở giá trị nào?”. Trả lời được 2 câu hỏi ở ý 3 là chọn đúng.',
+    learn: [
+      { k: 'Là gì', h: 'Cơ sở giá trị là gì?',
+        say: 'Trước khi tính, phải nói rõ ta đang tìm giá trị trong hoàn cảnh nào: DN còn chạy tiếp hay sắp đóng cửa? Bán cho bất kỳ ai, hay cho một người mua cụ thể? Lời đáp đó gọi là <b>cơ sở giá trị</b>. Cùng một DN, đổi cơ sở giá trị là đổi con số (như căn nhà ở bài 1).',
+        more: '<p>Bài giảng PTIT (mục 1.3.1) nêu 5 cơ sở giá trị:</p><ol><li>Giá trị thị trường (còn gọi giá trị công bằng trên thị trường)</li><li>Giá trị đầu tư</li><li>Giá trị hoạt động kinh doanh</li><li>Giá trị thanh lý</li><li>Giá trị công bằng</li></ol><p>Người định giá chọn cơ sở giá trị căn cứ vào mục đích định giá và đặc điểm của DN, rồi nói rõ đó là giá trị thị trường hay phi thị trường.</p>' },
+      { k: 'Thị trường', h: 'Giá trị thị trường: dùng mặc định',
+        say: 'Giá trị thị trường là mức giá DN sẽ được mua bán trong điều kiện bình thường, sòng phẳng. Khách hàng không yêu cầu gì đặc biệt thì định giá theo cơ sở này. Đây là cơ sở quan trọng nhất.',
+        more: '<p>“Bình thường, sòng phẳng” nghĩa là có đủ <b>5 điều kiện</b>; thiếu một điều kiện là không còn giá trị thị trường:</p><ol><li>Người mua sẵn sàng mua, người bán sẵn sàng bán.</li><li>Giao dịch công khai trên thị trường.</li><li>Hai bên đều có đủ thông tin về tài sản.</li><li>Hai bên hành động khôn ngoan.</li><li>Không bên nào chịu sức ép (không phải bán gấp, không bị ép mua).</li></ol>',
+        eg: 'Chủ DN muốn nghỉ hưu, rao bán công ty đang làm ăn bình thường, nhiều người hỏi mua, không ai bị ép thời gian: giá trị thị trường. Nhưng nếu ngân hàng siết nợ và DN phải bán hết trong 30 ngày thì có sức ép, bán gấp, nên không còn là giá trị thị trường.',
+        book: 'Giá trị thị trường là giá trị tài sản giả thiết sẽ được trao đổi, mua bán giữa một bên là người mua sẵn sàng mua với một bên là người bán sẵn sàng bán, trong một giao dịch công khai trên thị trường, trong đó cả hai bên đều có đủ thông tin về tài sản, hành động khôn ngoan và không chịu bất kỳ sức ép nào. Đây là cơ sở giá trị quan trọng nhất; thông thường định giá DN dựa trên giá trị thị trường nếu khách hàng không có yêu cầu đặc biệt.',
+        check: ['DN phá sản phải bán gấp dây chuyền trong 30 ngày để trả nợ. Có phải giá trị thị trường không?', 'Không. Người bán chịu sức ép, thời gian bán ngắn: thiếu điều kiện “không chịu sức ép”. Đây là giá trị thanh lý, thuộc giá trị phi thị trường.'] },
+      { k: 'Chọn cơ sở', h: 'Chọn cơ sở giá trị bằng 2 câu hỏi',
+        say: 'Đọc tình huống, tự hỏi 2 câu dưới đây. Mỗi câu chọn ra một trong hai cơ sở giá trị.',
+        more: `<div class="q2"><div class="q2-h">Hỏi 1: DN còn hoạt động tiếp không?</div><div class="dl">
+          <div><b>Còn, sẽ kinh doanh lâu dài → giá trị hoạt động kinh doanh</b><span>Giả thiết hoạt động liên tục: coi DN là đơn vị sẽ hoạt động mãi mãi. Cho giá trị cao hơn giá trị thanh lý.</span></div>
+          <div><b>Không, sắp giải thể, phá sản → giá trị thanh lý</b><span>Giá trị ước tính khi bán DN không còn hoạt động. Tài sản vô hình (lợi thế thương mại, thương hiệu) gần như bằng 0. Phải trừ chi phí thanh lý: phí bán, hoa hồng, thuế, chi phí kết thúc hoạt động, khoản lỗ giá trị hàng tồn kho.</span></div></div></div>
+          <div class="q2"><div class="q2-h">Hỏi 2: Giá trị đối với ai?</div><div class="dl">
+          <div><b>Với thị trường nói chung (đủ 5 điều kiện) → giá trị thị trường</b><span>Như ý 2.</span></div>
+          <div><b>Với một nhà đầu tư cụ thể, theo mục tiêu riêng của họ → giá trị đầu tư</b><span>Mang tính chủ quan, dựa trên đánh giá và kỳ vọng của người đó. Có thể cao hơn hoặc thấp hơn giá trị thị trường.</span></div></div></div>
+          <p><b>Còn lại là giá trị công bằng:</b> giá chuẩn do pháp luật quy định, áp dụng cho một số giao dịch nhất định; nhắc đến thì phải nói rõ hoàn cảnh áp dụng.</p>`,
+        eg: 'Thị trường trả cho DN A khoảng 100 tỷ. Tập đoàn T sẵn sàng trả 130 tỷ vì mua A về thì T giảm được chi phí phân phối (cộng hưởng). 130 tỷ là giá trị đầu tư của A đối với T; khoảng 100 tỷ là giá trị thị trường.',
+        book: 'Giá trị đầu tư là giá trị của một tài sản đối với một hoặc một nhóm nhà đầu tư cụ thể theo những mục tiêu đầu tư đã xác định, căn cứ vào đánh giá và kỳ vọng của họ; mang tính chủ quan, có thể cao hơn hoặc thấp hơn giá trị thị trường. Giá trị hoạt động kinh doanh là giá trị DN kỳ vọng tiếp tục kinh doanh trong tương lai; giả thiết hoạt động liên tục ngược với giả thiết thanh lý và cho giá trị cao hơn giá trị thanh lý. Giá trị thanh lý là giá trị ước tính khi bán DN không còn tiếp tục hoạt động; tài sản vô hình có xu hướng bằng 0 và phải trừ các chi phí thanh lý.',
+        check: ['Một quỹ mua DN để giữ lại kinh doanh tiếp 10 năm. Giả thiết nào phù hợp: hoạt động liên tục hay thanh lý?', 'Hoạt động liên tục (giá trị hoạt động kinh doanh); thường cao hơn giá trị thanh lý.'] },
+      { k: 'So sánh', h: 'Giá trị thị trường khác phi thị trường thế nào?',
+        say: 'Đây là câu ôn tập số 3 của Chương 1. Giá trị thị trường là đánh giá chung của thị trường trong điều kiện bình thường. Giá trị phi thị trường (như giá trị đầu tư, giá trị thanh lý) dùng khi thiếu một trong 5 điều kiện, hoặc khi giá trị gắn với một chủ thể, một mục đích riêng.',
+        more: `<div class="cmp">
+          <div class="cmp-r cmp-h"><b>Thị trường</b><b>Phi thị trường</b></div>
+          <div class="cmp-r"><span>Hoàn cảnh</span><p>Giao dịch bình thường, đủ 5 điều kiện</p><p>Thiếu ít nhất 1 điều kiện, hoặc gắn với chủ thể, mục đích riêng</p></div>
+          <div class="cmp-r"><span>Phản ánh</span><p>Đánh giá chung của thị trường</p><p>Lợi ích với một người cụ thể (đầu tư) hoặc hoàn cảnh đặc biệt (thanh lý)</p></div>
+          <div class="cmp-r"><span>Khi nào dùng</span><p>Mặc định, khi khách hàng không yêu cầu gì khác</p><p>Khi mục đích hoặc hoàn cảnh đặc biệt</p></div>
+          <div class="cmp-r"><span>Ví dụ</span><p>Bán DN đang hoạt động cho người mua độc lập</p><p>Bán gấp khi phá sản; tập đoàn mua vì cộng hưởng</p></div></div>`,
+        check: ['Câu mẫu: DN dự kiến giải thể. Nên định giá theo cơ sở giá trị nào? Thuộc thị trường hay phi thị trường?', 'Giá trị thanh lý, thuộc giá trị phi thị trường: DN không còn hoạt động liên tục, bán tài sản trong thời gian ngắn và chịu sức ép.'] }
     ]
   },
 
   c1nt: {
-    t: '5 nguyên tắc và các yếu tố ảnh hưởng', time: '20′', mcq: 'nt',
-    why: 'Dùng để “giải thích” trong Câu 1: mỗi lập luận nên dựa vào một nguyên tắc hoặc một yếu tố.',
+    t: '5 nguyên tắc định giá', time: '15′', mcq: 'nt',
+    mq: 'Định giá phải theo những quy luật nào?', ma: '5 nguyên tắc',
+    why: 'Nguyên tắc là các quy luật người định giá phải theo. Trong Câu 1, câu “vì sao” nào dựa được vào một nguyên tắc thì lập luận mới chắc. Câu ôn tập số 6 hỏi cơ sở và nội dung từng nguyên tắc, kèm ví dụ.',
+    intro: '<p class="note">Mẹo nhớ tên: <b>3 chữ T</b> (Tốt nhất · Tương lai · Thay thế) <b>+ Đóng góp + Cung cầu</b>. Mỗi nguyên tắc có 2 phần để viết: <b>cơ sở</b> (vì sao có nguyên tắc này) và <b>nội dung</b> (khi định giá phải làm gì).</p>',
+    learn: [
+      { k: 'Tốt nhất', h: 'Nguyên tắc sử dụng tốt nhất và hiệu quả nhất',
+        say: 'Một DN có thể được dùng theo nhiều cách. Giá trị của nó tính theo cách đem lại nhiều giá trị nhất, miễn là cách đó làm được thật: kỹ thuật cho phép, pháp luật cho phép, đủ tiền để làm.',
+        eg: 'Slide: DN có 3 phương án, đều khả thi: tiếp tục hoạt động thì đáng 100 triệu USD, bán ngay cho công ty khác được 90, hợp nhất với một công ty khác tạo ra 110. Giá trị DN là 110. Ví dụ thứ hai của slide: sản xuất 100 triệu sản phẩm/năm là hiệu quả nhất, nhưng nhà máy chỉ làm được tối đa 90 triệu, nên không thể định giá theo mức 100 (không khả thi về kỹ thuật).',
+        book: '<b>Cơ sở:</b> con người luôn có xu hướng tìm cách khai thác tối đa lợi ích của tài sản. <b>Nội dung:</b> giá trị DN được thừa nhận trên cơ sở sử dụng hợp lý các nguồn lực của DN để tạo ra hiệu quả sử dụng cao nhất và tốt nhất, tức là đạt mức hữu dụng tối đa trong hoàn cảnh kinh tế – xã hội thực tế, được phép về kỹ thuật, pháp lý, khả thi về tài chính và đem lại giá trị lớn nhất cho DN.',
+        use: 'chọn phương án có giá trị cao nhất mà khả thi; khi chiết khấu dòng tiền ra thấp hơn giá trị tài sản thì lấy theo tài sản (bán tài sản lợi hơn tiếp tục kinh doanh).',
+        check: ['Phương án hợp nhất cho 110 nhưng pháp luật cấm sáp nhập trong ngành này. Giá trị DN lấy theo phương án nào?', 'Bỏ phương án 110 vì không được phép về pháp lý. Lấy phương án khả thi có giá trị cao nhất: tiếp tục hoạt động, 100.'] },
+      { k: 'Tương lai', h: 'Nguyên tắc dự kiến lợi ích tương lai',
+        say: 'Người ta trả tiền mua DN vì tiền DN sẽ kiếm được sau này, không phải vì tiền nó đã kiếm năm ngoái. Muốn định giá thì phải dự kiến được DN sẽ đem lại lợi ích gì trong tương lai.',
+        eg: 'Hai tiệm bánh năm nay cùng lãi 500 triệu. Tiệm A sắp có khu chung cư 10.000 dân mở ngay bên cạnh; tiệm B sắp bị lấy lại mặt bằng. Lợi nhuận quá khứ bằng nhau nhưng lợi ích tương lai khác hẳn, nên giá trị khác nhau.',
+        book: '<b>Cơ sở:</b> giá trị của một tài sản được quyết định bởi những lợi ích mà nó sẽ mang lại cho người sử dụng. <b>Nội dung:</b> phải dự kiến được các khoản lợi ích trong tương lai mà DN có thể đem lại cho các chủ thể, làm cơ sở ước tính giá trị DN.',
+        use: 'là nền của phương pháp chiết khấu (cổ tức, FCFE, FCFF); là lý do không dùng P/E, chiết khấu cổ tức hay dòng tiền cho DN sắp giải thể (không còn lợi ích tương lai từ kinh doanh).',
+        check: ['DN sắp giải thể. Theo nguyên tắc này, lợi ích tương lai của chủ sở hữu còn là gì?', 'Chỉ còn số tiền thu được khi bán tài sản, sau khi trả hết nợ. Không còn lợi nhuận từ kinh doanh.'] },
+      { k: 'Thay thế', h: 'Nguyên tắc thay thế',
+        say: 'Không ai trả 50 cho một thứ nếu bỏ ra 40 là có được thứ tương tự. Vì vậy giá trị DN không vượt quá chi phí để có một DN, hay các tài sản, tương đương.',
+        eg: 'Bạn định mua lại một nhà máy với giá 50 tỷ. Nếu tự xây một nhà máy y hệt chỉ hết 40 tỷ, bạn sẽ không trả 50. Với người mua thận trọng, nhà máy đó đáng không quá 40 tỷ.',
+        book: '<b>Cơ sở:</b> những người mua thận trọng sẽ không trả nhiều tiền hơn để mua một tài sản nào đó nếu tốn ít tiền hơn nhưng vẫn có được một tài sản tương tự. <b>Nội dung:</b> giá trị của một DN có thể được đo bằng chi phí để có những tài sản tương tự DN có, hoặc để có được một DN tương đương.',
+        use: 'là nền của phương pháp tài sản (chi phí có tài sản tương đương) và phương pháp so sánh (giá của DN tương tự).',
+        check: ['Nguyên tắc thay thế là nền của những phương pháp nào?', 'Phương pháp tài sản và phương pháp so sánh.'] },
+      { k: 'Đóng góp', h: 'Nguyên tắc đóng góp',
+        say: 'Các tài sản đặt chung trong một DN đang chạy thì đáng giá hơn khi đem bán lẻ từng món. Phần “hơn” đó do con người, các mối quan hệ, uy tín, môi trường hoạt động đóng góp. Vì vậy định giá phải tính cả tài sản vô hình, không chỉ cộng máy móc, nhà xưởng.',
+        eg: 'Một nhà hàng: bàn ghế, bếp núc bán lẻ được 300 triệu. Nhưng cả nhà hàng đang đông khách, có đầu bếp giỏi, công thức riêng thì có người trả 1 tỷ. 700 triệu chênh lệch là phần đóng góp của các yếu tố vô hình.',
+        book: '<b>Cơ sở:</b> khi kết hợp với tài sản khác thì tổng giá trị sẽ cao hơn tổng giá trị của các tài sản đơn lẻ. <b>Nội dung:</b> giá trị của DN bao gồm giá trị của từng tài sản cấu thành và giá trị các mối quan hệ, gồm cơ sở vật chất, nguồn lực tài chính, nguồn lực con người và môi trường hoạt động; vì vậy định giá DN phải ước tính đầy đủ giá trị tài sản hữu hình và giá trị tài sản vô hình.',
+        use: 'vì sao phải cộng lợi thế thương mại, lợi thế kinh doanh; vì sao chỉ dùng tài sản thuần thì định giá thấp DN có thương hiệu mạnh.',
+        check: ['Vì sao định giá DN nhà nước khi cổ phần hóa phải cộng lợi thế kinh doanh vào tài sản thuần?', 'Theo nguyên tắc đóng góp, giá trị DN gồm cả phần vô hình (uy tín, khả năng sinh lời vượt trội); tài sản thuần đơn thuần chưa tính phần này.'] },
+      { k: 'Cung cầu', h: 'Nguyên tắc cung cầu',
+        say: 'Nhiều người muốn mua mà ít người bán thì giá trị lên; nhiều người bán mà ít người mua thì giá trị xuống. Định giá phải xem lúc đó thị trường đang “nóng” hay “nguội”.',
+        eg: 'Khi nhiều quỹ cùng săn DN công nghệ, DN trong ngành này được trả cao hơn bình thường. Khi thị trường bất động sản đóng băng, ít người mua, giá trị DN bất động sản giảm.',
+        book: '<b>Cơ sở:</b> giá trị thị trường của tài sản tỷ lệ thuận với yếu tố cầu và tỷ lệ nghịch với yếu tố cung. <b>Nội dung:</b> định giá một DN phải đặt nó trong sự tác động của các yếu tố cung cầu.',
+        use: 'tình huống nói về ngành đang được săn đón, hoặc thị trường đóng băng, nhiều DN cùng rao bán.',
+        check: ['Nhiều DN cùng ngành rao bán cùng lúc mà ít người mua. Giá trị thị trường của DN thay đổi thế nào?', 'Giảm: cung tăng, cầu yếu; giá trị tỷ lệ nghịch với cung, tỷ lệ thuận với cầu.'] }
+    ],
     blocks: [
-      { h: '5 nguyên tắc (slide Ch1)', html: '<div class="dl"><div><b>Sử dụng tốt nhất và hiệu quả nhất</b><span>Giá trị DN được thừa nhận trên cơ sở sử dụng hợp lý nguồn lực để tạo hiệu quả cao nhất, khả thi về kỹ thuật, pháp lý, tài chính. Ví dụ slide: tiếp tục hoạt động 100, bán ngay 90, hợp nhất 110 (đều khả thi) → giá trị là 110.</span></div><div><b>Dự kiến lợi ích tương lai</b><span>Giá trị quyết định bởi lợi ích DN sẽ mang lại → phải dự kiến được lợi ích tương lai. Cơ sở của PP chiết khấu; lý do không dùng P/E/DCF cho DN sắp giải thể.</span></div><div><b>Thay thế</b><span>Người mua thận trọng không trả nhiều hơn chi phí để có tài sản/DN tương tự. Cơ sở của PP tài sản và so sánh.</span></div><div><b>Đóng góp</b><span>Tổng thể lớn hơn tổng các phần: giá trị DN gồm giá trị từng tài sản và giá trị các mối quan hệ → phải tính cả TS vô hình (goodwill).</span></div><div><b>Cung cầu</b><span>Giá trị tỷ lệ thuận với cầu, nghịch với cung → đặt DN trong tác động của cung cầu (ví dụ ngành đang được săn đón).</span></div></div>' },
-      { h: 'Yếu tố ảnh hưởng giá trị DN', html: '<div class="dl"><div><b>Môi trường kinh doanh tổng quát</b><span>Kinh tế (tăng trưởng, lạm phát, lãi suất), chính trị – pháp luật, văn hóa – xã hội, khoa học – công nghệ.</span></div><div><b>Môi trường kinh doanh đặc thù</b><span>Khách hàng, nhà cung cấp, đối thủ cạnh tranh, quan hệ với cơ quan nhà nước.</span></div><div><b>Môi trường bên trong</b><span>Hiện trạng tài sản, vị trí kinh doanh, uy tín, trình độ quản lý, tay nghề người lao động.</span></div></div>' },
-      { h: 'Yếu tố ảnh hưởng kết quả định giá', html: '<div class="dl"><div><b>Chủ quan</b><span>Mục đích định giá (chuyển giao, M&A, quyết định tài chính, tín dụng, pháp lý); người định giá (năng lực, kinh nghiệm, đạo đức nghề nghiệp).</span></div><div><b>Khách quan</b><span>Nội tại DN (vật chất, pháp lý, kinh tế – tài chính) và bên ngoài DN (kinh tế, chính trị, văn hóa – xã hội).</span></div></div>' },
-      { h: 'Đặc trưng DN (dùng khi giải thích)', html: '<ul><li>DN giống hàng hóa: giá thay đổi theo cung cầu, có giá thực và giá ảo.</li><li>Mỗi DN là một tài sản duy nhất → so sánh chỉ mang tính tham chiếu.</li><li>DN là thực thể hoạt động → giá trị gồm tài sản và các mối quan hệ.</li><li>DN hoạt động vì lợi nhuận → giá trị phụ thuộc lợi nhuận tương lai.</li></ul>' }
+      { h: 'Bảng ôn nhanh: nguyên tắc nào giải thích điều gì', html: '<div class="dl"><div><b>Sử dụng tốt nhất và hiệu quả nhất</b><span>Chọn phương án có giá trị cao nhất mà khả thi; chiết khấu dòng tiền ra thấp hơn giá trị tài sản thì lấy theo tài sản.</span></div><div><b>Dự kiến lợi ích tương lai</b><span>Nền của phương pháp chiết khấu; lý do không dùng P/E, chiết khấu cổ tức hay dòng tiền cho DN sắp giải thể.</span></div><div><b>Thay thế</b><span>Nền của phương pháp tài sản và phương pháp so sánh.</span></div><div><b>Đóng góp</b><span>Phải tính cả tài sản vô hình: cộng lợi thế thương mại, lợi thế kinh doanh.</span></div><div><b>Cung cầu</b><span>Giá trị theo tình hình thị trường: ngành được săn đón thì cao, thị trường đóng băng thì thấp.</span></div></div>' }
+    ]
+  },
+
+  c1yt: {
+    t: 'Các yếu tố ảnh hưởng', time: '10′', mcq: 'yt',
+    mq: 'Cái gì làm giá trị, kết quả định giá thay đổi?', ma: 'Các yếu tố ảnh hưởng',
+    why: 'Đề hay hỏi “phân tích tác động của … tới giá trị DN” hoặc “vì sao hai người định giá ra hai con số khác nhau”. Có 2 danh sách khác nhau, đừng lẫn.',
+    learn: [
+      { k: '2 danh sách', h: 'Hai câu hỏi, hai danh sách',
+        say: 'Câu hỏi 1: cái gì làm giá trị của DN tăng hay giảm? Đó là <b>các yếu tố ảnh hưởng tới giá trị DN</b>. Câu hỏi 2: cái gì làm con số người định giá tính ra khác đi? Đó là <b>các yếu tố ảnh hưởng tới kết quả định giá</b>. Danh sách 2 có phần trùng với danh sách 1 (tình trạng DN, môi trường bên ngoài) nhưng thêm yếu tố con người: mục đích định giá và người định giá.',
+        eg: 'Lãi suất tăng làm giá trị DN giảm thật: thuộc danh sách 1. Cùng một DN, hai thẩm định viên ra hai con số khác nhau vì một người thiếu kinh nghiệm: thuộc danh sách 2.' },
+      { k: 'Giá trị DN', h: 'Các yếu tố ảnh hưởng tới giá trị DN',
+        say: 'Chia theo khoảng cách từ ngoài vào trong: cả nền kinh tế xung quanh (môi trường tổng quát), những bên DN làm ăn trực tiếp (môi trường đặc thù), và bản thân DN (môi trường bên trong).',
+        more: `<div class="dl">
+          <div><b>Môi trường kinh doanh tổng quát</b><span>Kinh tế (tăng trưởng, lạm phát, tỷ suất đầu tư…); chính trị (pháp luật đầy đủ, đồng bộ; năng lực hành pháp…); văn hóa – xã hội (quan niệm, dân số, cơ cấu độ tuổi…); khoa học – công nghệ.</span></div>
+          <div><b>Môi trường kinh doanh đặc thù</b><span>Khách hàng; nhà cung cấp; đối thủ cạnh tranh; quan hệ với cơ quan nhà nước.</span></div>
+          <div><b>Môi trường bên trong</b><span>Hiện trạng tài sản; vị trí kinh doanh (được tính trong lợi thế thương mại); uy tín kinh doanh; trình độ quản lý; tay nghề người lao động.</span></div></div>
+          <p><b>Phân tích một yếu tố cho đủ ý</b> theo chuỗi: yếu tố → lợi nhuận, dòng tiền tương lai hoặc rủi ro thay đổi → giá trị DN tăng hay giảm.</p>`,
+        eg: 'Lạm phát cao, lãi suất tăng: tỷ suất chiết khấu (chi phí vốn) tăng, và người dân chi tiêu ít đi nên lợi nhuận tương lai giảm. Hai tác động cùng chiều làm giá trị DN giảm.',
+        book: 'Giá trị DN chịu tác động của: (1) các yếu tố thuộc môi trường kinh doanh, gồm môi trường tổng quát (kinh tế, chính trị, văn hóa – xã hội, khoa học – công nghệ) và môi trường đặc thù (khách hàng, nhà cung cấp, đối thủ cạnh tranh, quan hệ với cơ quan nhà nước); (2) các yếu tố thuộc môi trường bên trong (hiện trạng tài sản, vị trí kinh doanh, uy tín kinh doanh, trình độ quản lý, tay nghề người lao động).',
+        check: ['DN mất một khách hàng lớn chiếm 40% doanh thu. Yếu tố này thuộc nhóm nào?', 'Môi trường kinh doanh đặc thù (khách hàng).'] },
+      { k: 'Kết quả định giá', h: 'Các yếu tố ảnh hưởng tới kết quả định giá',
+        say: 'Cùng một DN mà hai người định giá ra hai con số? Nguyên nhân có thể nằm ở con người (chủ quan) hoặc ở bản thân DN và hoàn cảnh bên ngoài (khách quan).',
+        more: `<div class="dl">
+          <div><b>Chủ quan</b><span><b>Mục đích định giá:</b> chuyển giao (mua bán, sáp nhập, chia nhỏ); ra quyết định kinh doanh và tài chính; đánh giá uy tín, khả năng tài chính và tín dụng; nhu cầu pháp lý, quản lý kinh tế vĩ mô. Mục đích khác thì cơ sở giá trị, phương pháp khác, kết quả khác.</span><span><b>Người định giá:</b> năng lực, kinh nghiệm chuyên môn; đạo đức nghề nghiệp.</span></div>
+          <div><b>Khách quan</b><span><b>Nội tại DN:</b> các yếu tố vật chất; tình trạng pháp lý; các yếu tố kinh tế – tài chính của DN.</span><span><b>Bên ngoài DN:</b> tình hình kinh tế, chính trị, văn hóa – xã hội.</span></div></div>`,
+        eg: 'Hai thẩm định viên ra 120 tỷ và 150 tỷ cho cùng một DN: có thể một người định giá cho bên mua có cộng hưởng (giá trị đầu tư), dùng phương pháp khác, giả định khác, hoặc năng lực, đạo đức khác nhau.',
+        book: 'Kết quả định giá chịu ảnh hưởng của: (1) yếu tố chủ quan: mục đích định giá (chuyển giao DN; ra quyết định kinh doanh và tài chính; đánh giá uy tín kinh doanh, khả năng tài chính và tín dụng; nhu cầu pháp lý, quản lý kinh tế vĩ mô) và người định giá (năng lực, kinh nghiệm chuyên môn, đạo đức nghề nghiệp); (2) yếu tố khách quan: các yếu tố nội tại DN (vật chất, tình trạng pháp lý, kinh tế – tài chính) và các yếu tố bên ngoài DN (kinh tế, chính trị, văn hóa – xã hội).',
+        check: ['Thẩm định viên đẩy giá trị lên cao vì có quan hệ với bên bán. Đây là yếu tố nào?', 'Yếu tố chủ quan: đạo đức nghề nghiệp của người định giá.'] }
+    ]
+  },
+
+  c1pp: {
+    t: '3 cách tiếp cận và cách chọn phương pháp', time: '20′', mcq: 'pp',
+    mq: 'Tính bằng cách nào? Khi nào dùng cách nào?', ma: '3 cách tiếp cận · chọn phương pháp',
+    why: 'Lõi của Câu 1: “nên dùng phương pháp nào, vì sao không dùng phương pháp kia”. Bí quyết: mỗi phương pháp cần một thứ “nguyên liệu”; tình huống thiếu nguyên liệu nào thì loại phương pháp đó.',
+    learn: [
+      { k: 'Từ cần biết', h: 'Mấy từ cần biết trước',
+        more: `<p class="mut small">Đọc lướt một lượt; gặp lại từ nào chưa rõ ở các ý sau thì quay lên đây.</p><div class="dl">
+          <div><b>Cổ phiếu, cổ đông</b><span>Vốn của công ty cổ phần chia thành nhiều phần nhỏ gọi là cổ phiếu; người giữ cổ phiếu là cổ đông, đồng sở hữu DN.</span></div>
+          <div><b>Niêm yết</b><span>Cổ phiếu được mua bán công khai trên sàn chứng khoán, nên ngày nào cũng có giá thị trường.</span></div>
+          <div><b>Cổ tức</b><span>Phần lợi nhuận DN chia cho cổ đông.</span></div>
+          <div><b>EPS</b><span>Lợi nhuận sau thuế chia cho số cổ phiếu: mỗi cổ phiếu “làm ra” bao nhiêu đồng lãi. DN lỗ thì EPS âm.</span></div>
+          <div><b>P/E, P/B</b><span>P/E = giá cổ phiếu ÷ EPS: thị trường trả bao nhiêu đồng cho 1 đồng lợi nhuận. P/B = giá cổ phiếu ÷ giá trị sổ sách của 1 cổ phiếu (BV).</span></div>
+          <div><b>Dòng tiền FCFF, FCFE</b><span>Tiền thật DN làm ra sau khi trừ chi phí, thuế và tiền đầu tư cần thiết. FCFF là phần dành cho cả chủ nợ và chủ sở hữu; FCFE là phần còn lại cho chủ sở hữu sau khi đã tính vay mới và trả nợ.</span></div>
+          <div><b>Chiết khấu</b><span>Quy tiền nhận ở tương lai về giá trị hôm nay: 1 triệu nhận sau 1 năm đáng ít hơn 1 triệu cầm hôm nay.</span></div>
+          <div><b>Tài sản thuần</b><span>Tổng tài sản đánh giá lại theo giá thị trường, trừ đi nợ phải trả.</span></div>
+          <div><b>Tài sản hữu hình, vô hình</b><span>Hữu hình: nhà xưởng, máy móc, hàng hóa. Vô hình: thương hiệu, uy tín, khách hàng, công nghệ, đội ngũ.</span></div>
+          <div><b>Lợi thế thương mại (goodwill)</b><span>Phần giá trị DN cao hơn tổng tài sản nhờ các yếu tố vô hình.</span></div>
+          <div><b>Thiểu số, đa số</b><span>Nhà đầu tư thiểu số mua ít cổ phần, không quyết định được chính sách của DN, chỉ hưởng cổ tức và chênh lệch giá. Nhà đầu tư đa số mua để nắm quyền kiểm soát, quyết định cả dòng tiền lẫn cổ tức.</span></div></div>` },
+      { k: '3 cách tiếp cận', h: '3 cách tiếp cận, 3 nhóm phương pháp',
+        say: 'Muốn biết DN đáng bao nhiêu, chỉ có 3 cách nghĩ. Mỗi cách nghĩ (cách tiếp cận) sinh ra một nhóm phương pháp.',
+        more: `<div class="apr">
+          <div><span class="apr-k">Tiếp cận chi phí</span><b>→ Phương pháp tài sản</b><p class="apr-q">“Muốn có một DN y hệt thì tốn bao nhiêu?”</p><p>Ước tính giá trị thị trường của từng tài sản, cộng lại rồi trừ nợ. Ví dụ: tài sản đánh giá lại 100 tỷ, nợ 60 tỷ → tài sản thuần 40 tỷ. Cách tính học ở Câu 2 (bài ANC).</p></div>
+          <div><span class="apr-k">Tiếp cận thu nhập</span><b>→ Phương pháp chiết khấu</b><p class="apr-q">“DN sẽ đem về bao nhiêu tiền, quy về hôm nay?”</p><p>Tùy ai nhận thu nhập mà chiết khấu lợi nhuận, cổ tức (DDM) hay dòng tiền (FCFE, FCFF). Cách tính học ở Câu 4 và Câu 3.</p></div>
+          <div><span class="apr-k">Tiếp cận thị trường</span><b>→ Phương pháp so sánh</b><p class="apr-q">“DN tương tự đang được trả giá bao nhiêu?”</p><p>Lấy chỉ số của DN cùng ngành, cùng quy mô (P/E, P/B) áp vào DN cần định giá. Cách tính học ở Câu 3 (bài P/E, P/B).</p></div></div>`,
+        book: 'Có 3 cách tiếp cận để xây dựng phương pháp định giá DN: (1) <b>cách tiếp cận chi phí</b>: dựa trên cơ sở chi phí tạo ra một DN có những tài sản tương đương với DN cần định giá, bằng cách ước tính giá trị thị trường của tất cả tài sản của DN → <b>phương pháp tài sản</b>; (2) <b>cách tiếp cận thu nhập</b>: dựa trên cơ sở các khoản thu nhập DN mang lại trong tương lai (lợi nhuận, cổ tức, dòng tiền, tùy chủ thể nhận thu nhập) → <b>phương pháp chiết khấu</b>, lượng hóa các khoản thu nhập tương lai về thời điểm hiện tại; (3) <b>cách tiếp cận thị trường</b>: dựa trên cơ sở giá trị của các DN tương tự (tương đồng về ngành nghề, quy mô, tài sản…) → <b>phương pháp so sánh</b>, tiêu chuẩn hóa sự khác nhau giữa DN định giá và DN so sánh để tìm ra giá trị DN cần định giá.',
+        check: ['Phương pháp chiết khấu cổ tức thuộc cách tiếp cận nào? P/E thuộc cách tiếp cận nào?', 'Chiết khấu cổ tức thuộc cách tiếp cận thu nhập. P/E thuộc cách tiếp cận thị trường (phương pháp so sánh).'] },
+      { k: 'Nguyên liệu', h: 'Mỗi phương pháp cần “nguyên liệu” gì',
+        say: 'Đây là chìa khóa để trả lời “vì sao không dùng …”: tình huống thiếu nguyên liệu nào thì phương pháp cần nguyên liệu đó bị loại, hoặc cho kết quả kém tin cậy.',
+        more: `<div class="need">
+          <div><b>Tài sản thuần</b><p><i class="y">Cần</i>Danh sách tài sản và nợ, đánh giá lại được theo giá thị trường.</p><p><i class="w">Kém khi</i>DN nhiều tài sản vô hình (thương hiệu, công nghệ, đội ngũ): bị định giá thấp. Không cho thấy triển vọng sinh lời.</p></div>
+          <div><b>Chiết khấu cổ tức (DDM)</b><p><i class="y">Cần</i>DN trả cổ tức đều đặn, dự báo được cổ tức.</p><p><i class="n">Loại khi</i>DN không trả cổ tức, hoặc không phát hành cổ phiếu.</p><p><i class="w">Kém khi</i>Người mua nắm quyền kiểm soát, tự quyết chính sách cổ tức.</p></div>
+          <div><b>Chiết khấu dòng tiền (FCFE, FCFF)</b><p><i class="y">Cần</i>Dự báo được dòng tiền tương lai; DN còn hoạt động lâu dài; nhiều thông tin tin cậy.</p><p><i class="n">Loại khi</i>DN sắp giải thể.</p><p><i class="w">Kém khi</i>DN nhỏ, chiến lược không rõ, thiếu số liệu dự báo.</p></div>
+          <div><b>P/E</b><p><i class="y">Cần</i>Lợi nhuận dương (EPS &gt; 0); có DN cùng ngành, cùng quy mô để so sánh; thị trường tương đối chính xác.</p><p><i class="n">Loại khi</i>DN lỗ: EPS âm nên P/E vô nghĩa.</p><p><i class="w">Kém khi</i>Lợi nhuận biến động mạnh; không có DN tương tự.</p></div>
+          <div><b>P/B</b><p><i class="y">Cần</i>Giá trị sổ sách (BV) đáng tin. Hợp ngân hàng, công ty tài chính, bảo hiểm; dùng được cả khi EPS âm.</p><p><i class="w">Kém khi</i>DN dịch vụ, công nghệ, nhiều tài sản vô hình; chính sách kế toán giữa các DN khác nhau.</p></div></div>`,
+        check: ['Câu mẫu: DN lỗ 3 năm, sắp giải thể. Vì sao không dùng P/E? Nêu 2 lý do.', '(1) Lỗ nên EPS âm, P/E âm, vô nghĩa. (2) P/E dựa trên lợi nhuận và giả định DN tiếp tục kinh doanh, mà DN sắp giải thể thì không còn lợi nhuận tương lai (nguyên tắc dự kiến lợi ích tương lai).'] },
+      { k: 'Cơ sở chọn', h: 'Thẩm định viên chọn phương pháp dựa vào đâu',
+        say: 'Không có phương pháp nào đúng tuyệt đối. Chọn phương pháp hợp nhất với tình huống dựa vào 3 căn cứ, rồi dùng phương pháp khác để kiểm tra lại.',
+        more: '<ol class="steps"><li><b>Đặc điểm của DN:</b> lãi hay lỗ, có trả cổ tức không, nhiều tài sản hữu hình hay vô hình, có niêm yết không, quy mô lớn hay nhỏ.</li><li><b>Độ tin cậy và khả năng sử dụng tài liệu:</b> có số liệu dự báo không, sổ sách có đáng tin không, có DN tương tự để so sánh không.</li><li><b>Mục đích định giá:</b> mua bán, sáp nhập, cổ phần hóa, giải thể, đầu tư ít cổ phần hay mua quyền kiểm soát.</li></ol>',
+        book: 'Tùy vào đặc điểm DN, sự tin cậy và khả năng sử dụng các tài liệu, mục đích định giá mà sử dụng các phương pháp định giá khác nhau. Mỗi phương pháp đều có ưu điểm và nhược điểm riêng; không có phương pháp nào chính xác tuyệt đối, chỉ có phương pháp thích hợp nhất, các phương pháp khác có thể được dùng để kiểm tra kết quả của phương pháp thích hợp nhất. Thực tế thường kết hợp các phương pháp, và giá trị DN thường là bình quân theo trọng số của từng phương pháp.',
+        check: ['Đề 04 năm 2025 hỏi: thẩm định viên dựa trên cơ sở nào để chọn phương pháp? Nêu 3 căn cứ và câu kết luận.', 'Đặc điểm của DN; độ tin cậy và khả năng sử dụng tài liệu; mục đích định giá. Kết luận: không phương pháp nào chính xác tuyệt đối, chỉ có phương pháp thích hợp nhất; phương pháp khác dùng để kiểm tra; thực tế kết hợp nhiều phương pháp, lấy bình quân theo trọng số.'] }
+    ],
+    blocks: [
+      { h: 'Chọn nhanh theo tình huống', html: '<div class="dt"><div class="dt-s">DN lỗ, sắp giải thể</div><div class="dt-r">Giá trị thanh lý, phương pháp <b>tài sản thuần</b> theo giá bán được</div><div class="dt-x">Không dùng: P/E (EPS âm); chiết khấu cổ tức hay dòng tiền (không còn thu nhập tương lai)</div></div>' +
+          '<div class="dt"><div class="dt-s">DN nhỏ, ít tài sản, chiến lược không rõ, thiếu số liệu dự báo</div><div class="dt-r"><b>Tài sản thuần</b></div><div class="dt-x">Chiết khấu dòng tiền khó dùng: không có căn cứ dự báo</div></div>' +
+          '<div class="dt"><div class="dt-s">Nhà đầu tư mua ít cổ phiếu niêm yết, DN trả cổ tức ổn định</div><div class="dt-r"><b>Chiết khấu cổ tức (DDM)</b>, tham khảo P/E</div><div class="dt-x">Nhà đầu tư thiểu số không quyết định được dòng tiền, chỉ nhận cổ tức</div></div>' +
+          '<div class="dt"><div class="dt-s">Mua để nắm quyền kiểm soát, sáp nhập</div><div class="dt-r"><b>Chiết khấu dòng tiền FCFF, FCFE</b>; bên mua có cộng hưởng riêng thì là giá trị đầu tư</div><div class="dt-x">Chiết khấu cổ tức không hợp: bên mua tự quyết chính sách cổ tức</div></div>' +
+          '<div class="dt"><div class="dt-s">DN tăng trưởng nhanh nhưng đang lỗ, chưa trả cổ tức (công nghệ)</div><div class="dt-r"><b>FCFE, FCFF nhiều giai đoạn</b></div><div class="dt-x">Không P/E (EPS âm), không chiết khấu cổ tức (không có cổ tức); tài sản thuần, P/B bỏ sót tài sản vô hình</div></div>' +
+          '<div class="dt"><div class="dt-s">Ngân hàng, công ty tài chính, bảo hiểm</div><div class="dt-r"><b>P/B</b>, chiết khấu cổ tức</div><div class="dt-x">Tài sản chủ yếu là tài sản tài chính thanh khoản cao nên giá trị sổ sách có ý nghĩa; khó tách dòng tiền của nợ nên ít dùng FCFF</div></div>' +
+          '<div class="dt"><div class="dt-s">DN có thương hiệu mạnh, nhiều yếu tố vô hình</div><div class="dt-r">Tài sản thuần <b>+ lợi thế thương mại</b>, hoặc chiết khấu dòng tiền</div><div class="dt-x">Chỉ dùng tài sản thuần thì bỏ sót yếu tố vô hình, định giá thấp</div></div>' +
+          '<div class="dt"><div class="dt-s">Cổ phần hóa DN 100% vốn nhà nước</div><div class="dt-r"><b>Tài sản thuần + lợi thế kinh doanh (NĐ59)</b></div><div class="dt-x">Theo quy định; lợi thế = ANC × (ROE bình quân 3 năm − ROE bình thường của ngành)</div></div>' +
+          '<div class="dt"><div class="dt-s">EPS âm hoặc biến động mạnh</div><div class="dt-r"><b>P/B</b></div><div class="dt-x">P/E không dùng được</div></div>' +
+          '<div class="dt"><div class="dt-s">Chiết khấu dòng tiền ra thấp hơn giá trị tài sản hữu hình</div><div class="dt-r">Dùng <b>tài sản thuần</b></div><div class="dt-x">Bán tài sản thu được nhiều hơn tiếp tục kinh doanh (nguyên tắc sử dụng tốt nhất)</div></div>' },
+      { h: 'Đọc thêm: ưu, nhược điểm từng phương pháp (theo slide)', html: '<p class="mut small">Đọc sau khi đã hiểu 4 ý trên. Dùng khi đề hỏi “ưu, nhược điểm, điều kiện áp dụng”.</p>' +
+          '<details class="acc"><summary>Tài sản thuần (Chương 3)</summary><p><b>Ưu:</b> chỉ ra giá trị các tài sản cụ thể cấu thành giá trị DN; chỉ ra thu nhập tối thiểu người sở hữu nhận được.</p><p><b>Nhược:</b> đánh giá DN ở trạng thái tĩnh; không cho biết triển vọng sinh lời; bỏ qua phần lớn yếu tố phi vật chất; có khi quá phức tạp.</p><p><b>Áp dụng:</b> DN nhỏ, ít tài sản, chiến lược không rõ, thiếu căn cứ xác định thu nhập tương lai; DN nhiều tài sản hữu hình; DN đang thua lỗ; khi chiết khấu dòng tiền ra thấp hơn giá trị tài sản hữu hình.</p></details>' +
+          '<details class="acc"><summary>Định lượng lợi thế thương mại, goodwill (Chương 3)</summary><p><b>Ưu:</b> bù trừ các sai sót có thể xảy ra khi đánh giá lại tài sản thuần.</p><p><b>Nhược:</b> mang cả nhược điểm của phương pháp tài sản lẫn hạn chế của phương pháp chiết khấu; goodwill dao động rất mạnh khi tỷ suất r thay đổi nhỏ.</p><p><b>Áp dụng:</b> phương pháp duy nhất xác định giá trị tài sản vô hình; DN có yếu tố vô hình cao.</p></details>' +
+          '<details class="acc"><summary>Chiết khấu cổ tức, DDM (Chương 4)</summary><p><b>Ưu:</b> tiếp cận trực tiếp thu nhập dưới dạng cổ tức; phù hợp quan điểm nhà đầu tư thiểu số; hợp DN có chứng khoán giao dịch trên thị trường.</p><p><b>Nhược:</b> dự báo cổ tức khó; giả định DN tồn tại mãi mãi; không dùng được khi DN không phát hành cổ phiếu; kết quả biến động mạnh theo tham số.</p></details>' +
+          '<details class="acc"><summary>Chiết khấu dòng tiền thuần, FCFE và FCFF (Chương 4)</summary><p><b>Ưu:</b> góc nhìn nhà đầu tư đa số; đánh giá DN ở trạng thái động; tốt hơn DDM khi không xác định được mức cổ tức hợp lý.</p><p><b>Nhược:</b> khó dự báo lãi suất, thời gian, khấu hao, lợi nhuận, vốn đầu tư; DN nhỏ, không có chiến lược rõ thì khó áp dụng; đòi hỏi năng lực thẩm định dự án; cần nhiều thông tin tin cậy.</p></details>' +
+          '<details class="acc"><summary>P/E (Chương 5)</summary><p><b>Ưu:</b> nhanh hơn chiết khấu dòng tiền; theo tín hiệu thị trường.</p><p><b>Nhược:</b> bỏ qua rủi ro, tăng trưởng, dòng tiền; kết quả có thể không chính xác.</p><p><b>Áp dụng:</b> các DN trong ngành so sánh được và thị trường tương đối chính xác; thường lấy P/E bình quân 3–5 DN cùng ngành, quy mô tương tự. EPS phải dương.</p></details>' +
+          '<details class="acc"><summary>P/B (Chương 5)</summary><p><b>Ưu:</b> đơn giản; dùng được khi EPS âm; giá trị sổ sách ổn định hơn EPS; hợp ngân hàng, tài chính, bảo hiểm, công ty đầu tư; dùng được cho DN không còn tiếp tục hoạt động.</p><p><b>Nhược:</b> không hợp DN dịch vụ; so sánh dễ nhầm do khác biệt chính sách kế toán.</p><p><b>Áp dụng:</b> DN tập trung vốn cao, công ty tài chính; ít ý nghĩa với DN dịch vụ, công nghệ, nhiều yếu tố vô hình.</p></details>' }
+    ]
+  },
+
+  c1khung: {
+    t: 'Ghép lại: trả lời câu tình huống', time: '12′', mcq: 'khung',
+    mq: 'Ghép lại thành bài làm thế nào?', ma: 'Khung 4 bước · bài làm mẫu',
+    why: 'Đã có đủ mảnh ghép từ 5 bài trước. Bài này ghép chúng thành câu trả lời 4 bước, rồi áp vào đúng câu mẫu thầy/cô đưa.',
+    blocks: [
+      { h: '4 câu tự hỏi khi đọc đề', html: '<ol class="steps"><li><b>Ai định giá, để làm gì? DN còn hoạt động tiếp không?</b> Gạch chân các chi tiết trong đề: lỗ hay lãi, giải thể hay tiếp tục, mua ít cổ phần hay mua quyền kiểm soát, có trả cổ tức không, nhiều tài sản hữu hình hay vô hình. <span class="mut">(bài 1)</span></li><li><b>Cơ sở giá trị nào?</b> Thị trường, đầu tư, hoạt động liên tục hay thanh lý; nói rõ thị trường hay phi thị trường, và vì sao. <span class="mut">(bài 2)</span></li><li><b>Phương pháp nào?</b> Chọn phương pháp có đủ “nguyên liệu”; loại từng phương pháp thiếu nguyên liệu, nói rõ thiếu gì. <span class="mut">(bài 5)</span></li><li><b>Vì sao?</b> Dựa vào 1–2 nguyên tắc hoặc yếu tố ảnh hưởng, rồi kết luận một câu: “dùng phương pháp X là chính, phương pháp Y để kiểm tra”. <span class="mut">(bài 3, 4)</span></li></ol>' },
+      { h: 'Giám khảo chấm gì', html: '<ul><li>Gọi đúng tên khái niệm: cơ sở giá trị, phương pháp, nguyên tắc.</li><li>Gắn với chi tiết cụ thể của tình huống, không viết chung chung.</li><li>Có “vì sao”, và loại trừ được phương án không phù hợp.</li></ul>' }
+    ],
+    ex: [
+      { h: 'Câu mẫu thầy/cô đưa · tự làm từng bước rồi mới bấm hiện', q: 'DN lỗ 3 năm liên tiếp và dự kiến giải thể. Nên định giá theo cơ sở giá trị nào? Vì sao không nên dùng P/E?',
+        s: ['<b>Mục đích:</b> DN dự kiến giải thể → định giá để bán tài sản, thanh toán nợ. DN không còn hoạt động liên tục.',
+          '<b>Cơ sở giá trị:</b> phi thị trường, cụ thể là <b>giá trị thanh lý</b>: tài sản bán trong thời gian ngắn, người bán chịu sức ép, giá thường thấp hơn giá trị thị trường. Không dùng giá trị thị trường vì không còn giao dịch bình thường, không còn giả thiết hoạt động liên tục.',
+          '<b>Phương pháp:</b> tài sản thuần, đánh giá tài sản theo giá có thể bán được rồi trừ nợ phải trả. Slide Chương 3: phương pháp này áp dụng được cho DN đang thua lỗ, thiếu căn cứ xác định thu nhập tương lai.',
+          '<b>Không dùng P/E vì:</b> (1) lỗ → EPS âm → P/E âm, vô nghĩa; (2) P/E định giá dựa trên lợi nhuận và giả định DN tiếp tục hoạt động, trong khi DN giải thể không còn lợi nhuận tương lai (nguyên tắc dự kiến lợi ích tương lai: lợi ích chỉ còn là tiền bán tài sản); (3) khó tìm DN tương đồng để so sánh, vì mỗi DN là một tài sản duy nhất.',
+          '<b>Mở rộng (thêm điểm):</b> cũng không dùng chiết khấu cổ tức, FCFE, FCFF vì không còn cổ tức, dòng tiền từ kinh doanh trong tương lai.'] }
+    ],
+    after: [
+      { h: 'Bài làm mẫu (khoảng nửa trang giấy thi)', html: '<div class="book"><span class="lab">Bài làm mẫu</span><p>DN đã lỗ 3 năm liên tiếp và dự kiến giải thể, nên mục đích định giá là xác định số tiền có thể thu được khi bán tài sản để thanh toán nợ. DN không còn hoạt động liên tục.</p><p>Vì vậy nên định giá theo cơ sở giá trị phi thị trường, cụ thể là <b>giá trị thanh lý</b>: giá trị ước tính khi bán DN không còn tiếp tục hoạt động. Không dùng giá trị thị trường vì tài sản phải bán trong thời gian ngắn, người bán chịu sức ép, không thỏa điều kiện “không chịu bất kỳ sức ép nào”; cũng không dùng giá trị hoạt động kinh doanh vì giả thiết hoạt động liên tục không còn đúng. Khi thanh lý, tài sản vô hình như lợi thế thương mại gần như bằng 0, và phải trừ các chi phí thanh lý (phí bán, hoa hồng, thuế, chi phí kết thúc hoạt động).</p><p>Phương pháp phù hợp là <b>tài sản thuần</b>: đánh giá tài sản theo giá có thể bán được rồi trừ nợ phải trả. Phương pháp này áp dụng được cho DN thua lỗ, thiếu căn cứ xác định thu nhập tương lai.</p><p>Không nên dùng P/E vì: (1) DN lỗ nên EPS âm, P/E âm, không có ý nghĩa; (2) P/E định giá dựa trên lợi nhuận và giả định DN tiếp tục tạo ra lợi nhuận, trong khi DN sắp giải thể không còn lợi nhuận tương lai; theo nguyên tắc dự kiến lợi ích tương lai, lợi ích của chủ sở hữu lúc này chỉ còn là tiền bán tài sản sau khi trả nợ; (3) P/E là phương pháp so sánh, mà mỗi DN là một tài sản duy nhất, rất khó tìm DN tương tự cũng đang giải thể để so sánh. Tương tự, cũng không dùng chiết khấu cổ tức hay dòng tiền vì DN không còn cổ tức, dòng tiền từ kinh doanh.</p><p>Kết luận: định giá theo giá trị thanh lý, bằng phương pháp tài sản thuần; không dùng P/E.</p></div>' },
+      { h: 'Mẫu câu dùng lại được', html: '<ul><li>“Mục đích định giá là … nên cơ sở giá trị phù hợp là …, vì …”</li><li>“Nên dùng phương pháp … vì DN có đặc điểm … (đúng điều kiện áp dụng: …).”</li><li>“Không nên dùng … vì …”</li><li>“Theo nguyên tắc …, …”</li><li>“Kết luận: dùng phương pháp … là chính, phương pháp … để kiểm tra.”</li></ul>' },
+      { h: 'Câu lý thuyết đã ra năm 2025 (3đ)', html: '<p>Năm 2025 hỏi thẳng câu ôn tập; năm nay chuyển sang tình huống nhưng vẫn dùng đúng các ý này để lập luận.</p><ul><li><b>Đề 04:</b> (a) Khái niệm, đặc trưng DN (bài 1, ý 1–2). (b) Các cách tiếp cận xây dựng phương pháp; thẩm định viên dựa trên cơ sở nào để chọn phương pháp? (bài 5, ý 2 và 4)</li><li><b>Đề 02:</b> (a) Cơ sở lý luận, nội dung, ưu nhược, điều kiện áp dụng của phương pháp FCFE (xem bài “Chiết khấu FCFE”). (b) Cách xác định P/E, P/B (xem bài “P/E, P/B”).</li></ul>' }
     ]
   },
 
   c1luyen: {
-    t: 'Luyện tình huống tự luận', time: '40′', open: true,
-    why: 'Viết dàn ý ra giấy trong 5–6 phút, sau đó mở đáp án mẫu và tự chấm theo thang điểm. Làm ít nhất 3 tình huống.'
+    t: 'Luyện tình huống tự luận', time: '20′', open: true,
+    mq: 'Tự làm được chưa?', ma: 'Luyện tình huống, tự chấm',
+    why: 'Làm sau cùng, khi đã đọc 6 bài trước. Mỗi tình huống: viết dàn ý ra giấy trong 5–6 phút theo 4 câu tự hỏi, rồi mở thang điểm tự chấm. Làm ít nhất 3 tình huống.'
   }
 };
 
@@ -492,13 +668,22 @@ const MCQ = [
   { id: 'k2', tag: 'khung', q: 'Bước đầu tiên khi trả lời một câu tình huống định giá là gì?',
     o: ['Chọn ngay phương pháp chiết khấu dòng tiền', 'Xác định mục đích định giá và chủ thể (ai, để làm gì)', 'Tính P/E trung bình ngành', 'Liệt kê 5 nguyên tắc'], a: 1,
     e: 'Mục đích và chủ thể quyết định cơ sở giá trị, từ đó mới chọn phương pháp.' },
+  { id: 'g1', tag: 'goc', q: 'Căn nhà xây hết 6 tỷ, bảo hiểm 5,5 tỷ, tòa định 5 tỷ khi chia tài sản, một nhà đầu tư sẵn sàng trả 6,5 tỷ. Nhận định nào đúng?',
+    o: ['Chỉ 6 tỷ đúng vì đó là chi phí thật', 'Chỉ 6,5 tỷ đúng vì đó là giá cao nhất', 'Mỗi con số là giá trị theo một mục đích, một chủ thể khác nhau', 'Phải lấy trung bình 4 con số'], a: 2,
+    e: 'Giá trị gắn với chủ thể, mục đích và thời điểm. Vì vậy định giá phải xác định mục đích trước.' },
+  { id: 'g2', tag: 'goc', q: 'Hai quán cà phê có máy móc, bàn ghế như nhau, nhưng quán ở góc phố đông khách quen được trả giá cao gấp đôi. Đặc trưng nào của DN giải thích điều này?',
+    o: ['Mỗi DN là một tài sản duy nhất nên không định giá được', 'DN là một thực thể hoạt động: giá trị gồm giá trị tài sản và giá trị các mối quan hệ', 'Giá trị DN bằng tổng giá trị tài sản hữu hình', 'Giá trị DN bằng giá giao dịch gần nhất'], a: 1,
+    e: 'Khách quen, vị trí, uy tín là các mối quan hệ và lợi thế; định giá phải tính cả phần này.' },
+  { id: 'g3', tag: 'goc', q: 'Theo slide, giá trị DN được đo bằng gì?',
+    o: ['Tổng chi phí đã bỏ ra để xây dựng DN', 'Giá trị sổ sách trên bảng cân đối kế toán', 'Các khoản thu nhập DN mang lại cho nhà đầu tư', 'Giá giao dịch gần nhất của cổ phiếu'], a: 2,
+    e: 'Giá trị DN là biểu hiện bằng tiền về các khoản thu nhập DN mang lại cho nhà đầu tư trong quá trình kinh doanh, tại một thời điểm nhất định.' },
   { id: 's1', tag: 'coso', q: 'DN phá sản phải bán gấp dây chuyền trong 30 ngày để trả nợ. Cơ sở giá trị phù hợp?',
     o: ['Giá trị thị trường', 'Giá trị thanh lý', 'Giá trị đầu tư', 'Giá trị bảo hiểm'], a: 1,
     e: 'Thời gian bán ngắn hơn bình thường, người bán bị áp lực → không thỏa điều kiện giao dịch tự nguyện của giá trị thị trường.' },
   { id: 's2', tag: 'coso', q: 'Tập đoàn T sẵn sàng trả 130 tỷ cho DN A vì sáp nhập giúp T giảm chi phí phân phối; các nhà đầu tư khác chỉ trả khoảng 100 tỷ. 130 tỷ phản ánh:',
     o: ['Giá trị thị trường', 'Giá trị đầu tư (phi thị trường)', 'Giá trị thanh lý', 'Giá trị sổ sách'], a: 1,
     e: 'Gắn với lợi ích riêng (cộng hưởng) của một chủ thể cụ thể → giá trị đầu tư. Khoảng 100 tỷ gần với giá trị thị trường.' },
-  { id: 's3', tag: 'coso', q: 'Cổ phiếu X đang giao dịch 45.000 đ, nhà phân tích định giá 38.000 đ. Nhận định đúng?',
+  { id: 's3', tag: 'goc', q: 'Cổ phiếu X đang giao dịch 45.000 đ, nhà phân tích định giá 38.000 đ. Nhận định đúng?',
     o: ['Định giá sai vì giá trị phải bằng giá giao dịch', '45.000 là giá cả (dữ kiện), 38.000 là giá trị ước tính; thị trường đang trả cao hơn giá trị', 'Giá trị chỉ tồn tại khi có giao dịch', 'Nên lấy trung bình hai con số'], a: 1,
     e: 'Giá cả là dữ kiện của một thương vụ; giá trị là ước tính và tồn tại kể cả khi không có mua bán.' },
   { id: 's4', tag: 'coso', q: 'Cổ đông chuyển nhượng tự nguyện toàn bộ DN đang hoạt động bình thường cho bên mua độc lập, hai bên đủ thông tin. Cơ sở giá trị?',
@@ -535,14 +720,20 @@ const MCQ = [
     o: ['Thay thế', 'Đóng góp', 'Cung cầu', 'Dự kiến lợi ích tương lai'], a: 0, e: 'Người mua thận trọng không trả nhiều hơn chi phí để có tài sản tương tự.' },
   { id: 'n2', tag: 'nt', q: 'DN có 3 phương án khả thi: tiếp tục hoạt động (100 triệu USD), bán ngay (90), hợp nhất (110). Giá trị DN là bao nhiêu, theo nguyên tắc nào?',
     o: ['100, nguyên tắc thay thế', '110, nguyên tắc sử dụng tốt nhất và hiệu quả nhất', '90, nguyên tắc cung cầu', '100, nguyên tắc đóng góp'], a: 1, e: 'Ví dụ trong slide Ch1.' },
-  { id: 'n3', tag: 'nt', q: 'Lãi suất trái phiếu Chính phủ tăng từ 4% lên 6%. Theo PP chiết khấu, giá trị DN thay đổi thế nào?',
+  { id: 'n3', tag: 'yt', q: 'Lãi suất trái phiếu Chính phủ tăng từ 4% lên 6%. Theo PP chiết khấu, giá trị DN thay đổi thế nào?',
     o: ['Tăng, vì R<sub>f</sub> tăng', 'Giảm, vì k<sub>e</sub> và WACC tăng', 'Không đổi', 'Chỉ đổi theo P/B'], a: 1, e: 'Yếu tố môi trường kinh tế (tổng quát): tỷ suất chiết khấu tăng → giá trị hiện tại giảm.' },
-  { id: 'n4', tag: 'nt', q: 'Thẩm định viên đẩy giá trị lên cao bất thường vì có quan hệ với bên bán. Đây là yếu tố nào?',
+  { id: 'n4', tag: 'yt', q: 'Thẩm định viên đẩy giá trị lên cao bất thường vì có quan hệ với bên bán. Đây là yếu tố nào?',
     o: ['Khách quan: tình hình kinh tế', 'Chủ quan: đạo đức nghề nghiệp của người định giá', 'Khách quan: pháp lý của DN', 'Môi trường đặc thù'], a: 1, e: 'Yếu tố chủ quan ảnh hưởng kết quả định giá.' },
-  { id: 'n5', tag: 'nt', q: 'DN mất khách hàng lớn chiếm 40% doanh thu. Đây là yếu tố thuộc nhóm nào?',
+  { id: 'n5', tag: 'yt', q: 'DN mất khách hàng lớn chiếm 40% doanh thu. Đây là yếu tố thuộc nhóm nào?',
     o: ['Môi trường tổng quát', 'Môi trường đặc thù (khách hàng)', 'Môi trường bên trong', 'Yếu tố chủ quan'], a: 1, e: 'Khách hàng, nhà cung cấp, đối thủ, cơ quan nhà nước là môi trường đặc thù.' },
   { id: 'n6', tag: 'nt', q: 'Định giá phải tính cả đội ngũ, quan hệ khách hàng vì tổng thể DN lớn hơn tổng các tài sản riêng lẻ. Nguyên tắc?',
-    o: ['Đóng góp', 'Thay thế', 'Cung cầu', 'Sử dụng tốt nhất'], a: 0, e: 'Nguyên tắc đóng góp → phải ước tính cả TS hữu hình và vô hình.' }
+    o: ['Đóng góp', 'Thay thế', 'Cung cầu', 'Sử dụng tốt nhất'], a: 0, e: 'Nguyên tắc đóng góp → phải ước tính cả TS hữu hình và vô hình.' },
+  { id: 'n7', tag: 'nt', q: 'Hai DN năm nay lãi bằng nhau, nhưng DN A sẽ mất hợp đồng lớn nhất từ năm sau. Người định giá cho A giá trị thấp hơn B. Họ dựa vào nguyên tắc nào?',
+    o: ['Thay thế', 'Dự kiến lợi ích tương lai', 'Đóng góp', 'Cung cầu'], a: 1, e: 'Giá trị quyết định bởi lợi ích DN sẽ mang lại, không phải lợi nhuận đã qua.' },
+  { id: 'n8', tag: 'nt', q: 'Nhiều quỹ ngoại cùng muốn mua DN dược trong nước, trong khi rất ít DN dược chịu bán. Giá trị các DN dược tăng. Nguyên tắc nào?',
+    o: ['Sử dụng tốt nhất và hiệu quả nhất', 'Thay thế', 'Cung cầu', 'Đóng góp'], a: 2, e: 'Giá trị tỷ lệ thuận với cầu, tỷ lệ nghịch với cung.' },
+  { id: 'y1', tag: 'yt', q: 'Yếu tố nào thuộc nhóm <b>chủ quan</b> ảnh hưởng tới kết quả định giá?',
+    o: ['Tình hình kinh tế vĩ mô', 'Tình trạng pháp lý của DN', 'Năng lực và kinh nghiệm của người định giá', 'Tài sản vật chất của DN'], a: 2, e: 'Chủ quan: mục đích định giá và người định giá (năng lực, kinh nghiệm, đạo đức). Ba ý còn lại là yếu tố khách quan.' }
 ];
 
 /* ---------------- Tình huống tự luận Ch1 ---------------- */
@@ -589,9 +780,15 @@ const CARDS = {
     ['Hệ số biến thiên CV', 'σ/E(R)']
   ] },
   lt: { name: 'Lý thuyết Ch1', items: [
+    ['Khái niệm DN (slide)', 'Tổ chức kinh tế thực hiện hoạt động sản xuất, cung ứng hàng hóa cho người tiêu dùng thông qua thị trường nhằm mục đích sinh lời. (Luật DN 2014: có tên riêng, tài sản, trụ sở giao dịch ổn định, đăng ký kinh doanh.)'],
+    ['4 đặc trưng của DN', 'Giống hàng hóa thông thường (cung cầu, giá thực và giá ảo); mỗi DN là một tài sản duy nhất (so sánh chỉ để tham chiếu); thực thể hoạt động (giá trị gồm tài sản và các mối quan hệ); hoạt động vì lợi nhuận (giá trị theo lợi nhuận tương lai).'],
     ['Giá trị DN là gì?', 'Biểu hiện bằng tiền về các khoản thu nhập DN mang lại cho nhà đầu tư, tại một thời điểm nhất định.'],
     ['4 đặc điểm của giá trị', 'Đo bằng tiền; tại một thời điểm; gắn với chủ thể; phụ thuộc công dụng tài sản và khả năng khai thác của chủ thể.'],
     ['Giá trị khác giá cả thế nào?', 'Giá trị là ước tính, tồn tại cả khi không mua bán. Giá cả là số tiền thực tế yêu cầu/trả trong một thương vụ.'],
+    ['Khái niệm định giá DN', 'Ước tính giá trị DN (hiện hữu và tiềm năng) tại một thời điểm, trên cơ sở giá cả thị trường, theo một mục đích nhất định, bằng phương pháp phù hợp.'],
+    ['5 cơ sở giá trị (bài giảng PTIT)', 'Giá trị thị trường; giá trị đầu tư; giá trị hoạt động kinh doanh; giá trị thanh lý; giá trị công bằng.'],
+    ['5 điều kiện của giá trị thị trường', 'Người mua sẵn sàng mua, người bán sẵn sàng bán; giao dịch công khai; đủ thông tin; hành động khôn ngoan; không chịu sức ép.'],
+    ['DN sắp giải thể: cơ sở giá trị, phương pháp?', 'Giá trị thanh lý (phi thị trường): tài sản vô hình về 0, trừ chi phí thanh lý. Phương pháp tài sản thuần. Không P/E (EPS âm, không còn lợi nhuận tương lai).'],
     ['5 nguyên tắc định giá', 'Sử dụng tốt nhất và hiệu quả nhất; dự kiến lợi ích tương lai; thay thế; đóng góp; cung cầu.'],
     ['3 cách tiếp cận', 'Chi phí → PP tài sản; thu nhập → PP chiết khấu; thị trường → PP so sánh.'],
     ['Yếu tố ảnh hưởng giá trị DN', 'Tổng quát (KT, CT, VH–XH, KH–CN); đặc thù (khách hàng, nhà cung cấp, đối thủ, cơ quan NN); bên trong (TS, vị trí, uy tín, quản lý, tay nghề).'],
