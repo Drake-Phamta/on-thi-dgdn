@@ -37,12 +37,12 @@ function countdown() {
   const ms = new Date(EXAM.at).getTime() - Date.now();
   if (ms <= 0) return 'Đến giờ thi';
   const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-  return h ? `${h} giờ ${m} phút` : `${m} phút`;
+  return (h ? `<b>${h}</b> giờ ` : '') + `<b>${m}</b> phút`;
 }
+const ptsNum = p => parseFloat(String(p).replace(/[^\d,.]/g, '').replace(',', '.')) || 0;
 
 /* ================= Trang chính ================= */
-const TIPS = `<div class="card">
-  <div class="lbl">Chia 90 phút</div>
+const TIPS = `<h3>Chia 90 phút</h3>
   <div class="alloc">
     <div><span>Đọc cả đề, chọn câu chắc nhất làm trước</span><b>3′</b></div>
     <div><span>Câu ANC (cơ học, nhanh)</span><b>15′</b></div>
@@ -51,7 +51,7 @@ const TIPS = `<div class="card">
     <div><span>Câu lý thuyết tình huống</span><b>15′</b></div>
     <div><span>Soát đơn vị, kết luận, nhận xét</span><b>7′</b></div>
   </div>
-  <div class="lbl">Cách giữ điểm</div>
+  <h3>Cách giữ điểm</h3>
   <ol class="tips">
     <li>Viết công thức trước rồi mới thay số: tính nhầm vẫn còn điểm công thức.</li>
     <li>Bước trung gian giữ 4 chữ số thập phân; kết quả cuối ghi rõ đơn vị (trđ, tỷ, đ/CP).</li>
@@ -59,72 +59,80 @@ const TIPS = `<div class="card">
     <li>Mỗi kết quả kèm một câu nhận xét: so với giá thị trường, nên mua hay không, vì sao.</li>
     <li>Câu ANC: kẻ bảng từng khoản +/−, giám khảo chấm theo từng dòng.</li>
     <li>Câu lý thuyết: đi đủ 4 bước (mục đích → cơ sở giá trị → phương pháp → nguyên tắc) và có câu “không dùng … vì …”.</li>
-  </ol>
-</div>`;
+  </ol>`;
 
-const SRC = `<div class="card">
-  <div class="dl">
+const SRC = `<div class="dl">
     <div><b>Chắc chắn</b><span>Thông báo của giảng viên cho lớp: 90 phút, 4 câu (1 lý thuyết tình huống trọng tâm Chương 1, 2 bài tập ngắn, 1 bài tổng hợp 4 điểm), có ý nhận xét/giải thích, phạm vi cả 5 chương. Không cần học sâu: siêu lợi nhuận, P/S, EV/EBITDA.</span></div>
     <div><b>Bằng chứng mạnh</b><span>2 đề thi kết thúc học phần HK1 2025–2026, lớp D23KT (Đề 02 và Đề 04): cả hai đều có câu tài sản thuần (3đ) và câu FCFE từ báo cáo lưu chuyển tiền tệ (4đ). Lời giải trong trang được tự giải và tính lại bằng máy.</span></div>
     <div><b>Ước đoán</b><span>Điểm của Câu 1–3 và dạng của Câu 3 chưa được xác nhận. Câu 3 được chuẩn bị theo các dạng trong slide và file bài tập.</span></div>
     <div><b>Tài liệu gốc</b><span>Slide 5 chương ĐGDN, file Bài tập ĐGDN, bài giảng ĐGDN của Học viện (2017), hệ thống câu hỏi ôn tập.</span></div>
   </div>
   <p class="note">Trang ôn tập cá nhân, không phải tài liệu chính thức của Học viện. Tiến độ chỉ lưu trên trình duyệt của máy này.</p>
-  <button class="btn ghost small" data-x="wipe">Xóa toàn bộ tiến độ</button>
-</div>`;
+  <button class="btn ghost small" data-x="wipe">Xóa toàn bộ tiến độ</button>`;
 
 function vHome() {
   const nx = nextLesson(), now = Date.now();
   const nDone = ORDER.filter(id => S.ls[id]).length, gids = Object.keys(GEN), nM = gids.filter(mastered).length;
   const cur = PLAN.find(b => now < endT(b));
+  const before = new Date(EXAM.at).getTime() > now;
+  app.className = 'home';
   app.innerHTML = `
-  <header class="top"><div class="eyebrow">Định giá doanh nghiệp · PTIT</div><h1>Ôn thi</h1></header>
-  <section class="card hero">
-    <div class="lbl">Thi 10:00 · Thứ Sáu 18/12</div>
-    <div class="cd" id="cd">${countdown()}</div>
-    <div class="stats"><div><b>${nDone}/${ORDER.length}</b><span>bài đã học</span></div><div><b>${nM}/${gids.length}</b><span>dạng đã thành thạo</span></div></div>
-  </section>
-  ${nx ? cta(`#bai-${nx}`, `Học tiếp · ${trackOf(nx).short}`, LESSONS[nx].t) : cta('#de', 'Đã học hết lộ trình', 'Làm đề thử bấm giờ 90′')}
-  ${cur ? nowCard(cur, now) : ''}
-  <h2>Đề thi trông thế nào</h2>
-  <div class="card paper">
-    <div class="pp-meta">90 phút · 4 câu · 10 điểm · được dùng máy tính, không dùng tài liệu</div>
-    ${EXAM.qs.map(q => `<div class="pp-r"><span class="pp-n">${q.n.replace('Câu ', '')}</span><span class="pp-t"><b>${q.title}</b><small>${q.ch}</small></span><span class="pp-p">${q.pts}</span></div>`).join('')}
-  </div>
-  <h2>Học theo thứ tự này</h2>
-  <p class="sub">Câu nhiều điểm và chắc chắn ra học trước. Xong câu này mới sang câu sau.</p>
-  ${EXAM.qs.slice().sort((a, b) => a.pr - b.pr).map(qCard).join('')}
-  <h2>Lịch ôn đến giờ thi</h2>
-  <div class="card">${timeline(now)}</div>
-  <h2>Trong phòng thi</h2>
-  ${TIPS}
-  <h2>Trang này dựa trên gì</h2>
-  ${SRC}`;
-  timers.push(setInterval(() => { const el = document.getElementById('cd'); if (el) el.textContent = countdown(); }, 20000));
+  <section class="band"><div class="band-in">
+    <div>
+      <p class="band-brand">Ôn thi · Định giá doanh nghiệp</p>
+      <div class="cd" id="cd">${countdown()}</div>
+      <p class="cd-sub">${before ? 'nữa là vào phòng thi · 10:00, Thứ Sáu 18/12' : 'Chúc bạn làm bài tốt.'}</p>
+      <p class="band-prog"><b>${nDone}/${ORDER.length}</b> bài đã học · <b>${nM}/${gids.length}</b> dạng đã thành thạo</p>
+    </div>
+    ${nx ? cta(`#bai-${nx}`, `Học tiếp · ${trackOf(nx).short}`, LESSONS[nx].t) : cta('#de', 'Đã học hết lộ trình', 'Làm đề thử bấm giờ 90′')}
+  </div></section>
+  <div class="hgrid">
+    <div class="hl">${sheet()}</div>
+    <div class="hr">
+      ${cur ? nowCard(cur, now) : ''}
+      <section class="card"><h2>Lịch ôn đến giờ thi</h2>${timeline(now)}</section>
+      <section class="card"><h2>Trong phòng thi</h2>${TIPS}</section>
+      <section class="src"><h2>Trang này dựa trên gì</h2>${SRC}</section>
+    </div>
+  </div>`;
+  timers.push(setInterval(() => { const el = document.getElementById('cd'); if (el) el.innerHTML = countdown(); }, 20000));
   app.onclick = e => {
     const t = e.target.closest('[data-x="wipe"]'); if (!t) return;
     twice(t, 'Bấm lần nữa để xóa toàn bộ tiến độ', () => { S = blank(); save(); route(); });
   };
 }
 
-function qCard(q) {
-  const tr = trackOf(q.lessons[0]), ls = tr.lessons, done = ls.filter(id => S.ls[id]).length;
-  const gs = ls.map(id => LESSONS[id].gen).filter(Boolean), gm = gs.filter(mastered).length;
+/* Tờ đề: câu xếp theo thứ tự trong đề; số khoanh đỏ là thứ tự nên học */
+function sheet() {
+  const got = sum(EXAM.qs.map(q => ptsNum(q.pts) * q.lessons.filter(id => S.ls[id]).length / q.lessons.length));
+  return `<section class="sheet" aria-label="Đề thi trông thế nào">
+    <header class="sh-head">
+      <div><h2 class="sh-t">Đề thi kết thúc học phần</h2><p class="sh-s">Định giá doanh nghiệp</p><p class="sh-m">90 phút · 4 câu · 10 điểm</p></div>
+      <div class="sbox" title="Phần điểm của đề mà bạn đã học xong bài, tính theo từng câu"><span class="k">Đã ôn</span><span class="v">${fmt(got, 1)}<small>/10</small></span></div>
+    </header>
+    ${EXAM.qs.map(sheetRow).join('')}
+    <p class="sh-note">Học theo số khoanh đỏ: chắc câu này rồi mới sang câu sau.</p>
+    <footer class="sh-foot"><i>Được dùng máy tính. Không được dùng tài liệu.</i><br>Mô phỏng theo thông báo của giảng viên và 2 đề thi năm 2025. Điểm Câu 1–3 là ước tính.</footer>
+  </section>`;
+}
+
+function sheetRow(q) {
+  const ls = q.lessons, done = ls.filter(id => S.ls[id]).length, all = done === ls.length;
   const first = ls.find(id => !S.ls[id]) || ls[0];
-  return `<article class="card q pr${q.pr}">
-    <div class="q-top"><span class="q-n">${q.n}</span><span class="q-pts">${q.pts}</span></div>
-    <h3>${q.title}</h3>
-    <div class="badges"><span class="bd pr">Ưu tiên ${q.pr}</span>${q.sure ? '<span class="bd ok">Chắc chắn có câu này</span>' : ''}${q.hot ? '<span class="bd hot">Dạng đã ra 2/2 đề 2025</span>' : ''}</div>
-    <p class="mut small">${q.ch.replace(' · đã ra 2/2 đề 2025', '')}</p>
-    <details class="acc"><summary>Dạng có thể gặp</summary><ul>${lis(q.types)}</ul><p class="note">${q.ex}</p></details>
-    <div class="prog"><div class="bar"><i style="width:${Math.round(done / ls.length * 100)}%"></i></div><span>${done}/${ls.length} bài${gs.length ? ` · ${gm}/${gs.length} dạng thành thạo` : ''}</span></div>
-    <a class="btn block" href="#bai-${first}">${done ? 'Học tiếp câu này' : 'Bắt đầu câu này'} →</a>
-  </article>`;
+  return `<a class="sq${all ? ' done' : ''}" href="#bai-${first}">
+    <div class="sq-b">
+      <p class="sq-h"><b>${q.n}</b> (${q.pts.replace('đ', ' điểm')}). ${q.title}</p>
+      <p class="sq-c">${q.ch}</p>
+      <ul class="sq-d">${lis(q.types)}</ul>
+      <span class="sq-go">${all ? 'Ôn lại câu này' : done ? 'Học tiếp câu này' : 'Bắt đầu câu này'} →</span>
+    </div>
+    <div class="sq-m"><span class="ring" title="Thứ tự nên học">${q.pr}</span><span class="pen">${q.pen}</span><span class="pen pg">${all ? '<i class="tick"></i> xong' : `${done}/${ls.length} bài`}</span></div>
+  </a>`;
 }
 
 function nowCard(b, now) {
   const live = now >= at(b.d, b.from);
-  return `<section class="card nowc"><div class="lbl">${live ? 'Theo lịch, bây giờ học' : 'Lịch tiếp theo'} · ${dayName(b.d)} · ${b.from}–${hmTo(b)}</div><p class="now-t">${b.t}</p>${chips(b)}</section>`;
+  return `<section class="card nowc"><p class="now-k"><span class="pen">${live ? 'Theo lịch, bây giờ' : 'Lịch tiếp theo'}</span><span>${dayName(b.d)} · ${b.from}–${hmTo(b)}</span></p><p class="now-t">${b.t}</p>${chips(b)}</section>`;
 }
 
 function timeline(now) {
@@ -132,7 +140,7 @@ function timeline(now) {
   return '<ol class="tl">' + PLAN.map(b => {
     const st = now >= endT(b) ? 'past' : now >= at(b.d, b.from) ? 'now' : '';
     const day = b.d !== last ? `<li class="day">${dayName(b.d)}</li>` : ''; last = b.d;
-    return `${day}<li class="${st}"><span class="time">${b.from}<br>${hmTo(b)}</span><div><div>${b.t}</div>${chips(b)}</div></li>`;
+    return `${day}<li class="${st}"><span class="time">${b.from}<br>${hmTo(b)}${st === 'now' ? '<span class="now-tag">bây giờ</span>' : ''}</span><div><div>${b.t}</div>${chips(b)}</div></li>`;
   }).join('') + '</ol>';
 }
 
@@ -145,13 +153,14 @@ function chips(b) {
 
 /* ================= Lộ trình ================= */
 function vPath() {
-  app.innerHTML = `<header class="top"><div class="eyebrow">4 bước · ${ORDER.length} bài</div><h1>Lộ trình</h1>
-    <p class="sub">Học từ trên xuống. Mỗi bài có bài mẫu và bài luyện ngẫu nhiên: làm đúng 3 bài liên tiếp là thành thạo, bài học tự đánh dấu xong.</p></header>
+  app.innerHTML = `<header class="top"><p class="eyebrow">${ORDER.length} bài · học từ trên xuống</p><h1>Lộ trình</h1>
+    <p class="sub">Mỗi bài có bài mẫu và bài luyện ngẫu nhiên: làm đúng 3 bài liên tiếp là thành thạo, bài học tự đánh dấu xong.</p></header>
     ${TRACKS.map((t, ti) => {
-      const done = t.lessons.filter(id => S.ls[id]).length;
+      const done = t.lessons.filter(id => S.ls[id]).length, q = EXAM.qs.find(z => z.lessons.join() === t.lessons.join());
       return `<section class="track">
-        <div class="tr-h"><div><div class="lbl">Bước ${ti + 1} · ${t.pts}</div><h2>${t.name}</h2></div><span class="tr-c">${done}/${t.lessons.length}</span></div>
-        <p class="mut small">${t.why}</p>
+        <div class="tr-h"><span class="ring" title="Thứ tự nên học">${ti + 1}</span><div><h2>${t.name}</h2><div class="tr-m">${t.pts} · ${done}/${t.lessons.length} bài</div></div></div>
+        <p class="tr-why">${t.why}</p>
+        ${q ? `<details class="acc"><summary>Dạng có thể gặp</summary><ul>${lis(q.types)}</ul><p class="note">${q.ex}</p></details>` : ''}
         <div class="list">${t.lessons.map((id, i) => lessonRow(id, i)).join('')}</div>
       </section>`;
     }).join('')}`;
@@ -160,7 +169,7 @@ function vPath() {
 function lessonRow(id, i) {
   const L = LESSONS[id], done = !!S.ls[id];
   const kind = L.gen ? (mastered(L.gen) ? 'đã thành thạo' : 'có bài luyện') : L.mcq ? 'trắc nghiệm tình huống' : L.open ? 'tự luận, tự chấm' : '';
-  return `<a class="li" href="#bai-${id}"><span class="ic${done ? ' done' : ''}">${done ? '✓' : i + 1}</span><span class="tx"><b>${L.t}</b><small>${L.time}${kind ? ' · ' + kind : ''}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+  return `<a class="li" href="#bai-${id}"><span class="ic${done ? ' done' : ''}">${done ? '<i class="tick" title="Đã học xong"></i>' : i + 1}</span><span class="tx"><b>${L.t}</b><small>${L.time}${kind ? ' · ' + kind : ''}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
 }
 
 /* ================= Bài học ================= */
@@ -177,7 +186,7 @@ function vLesson(id) {
   if (L.mcq) jumps.push(['s-mcq', 'Trắc nghiệm']);
   if (L.traps) jumps.push(['s-tr', 'Bẫy']);
   let h = `${back('#lo-trinh', 'Lộ trình')}
-    <header class="top"><div class="eyebrow">${tr.short} · ${L.time}</div><h1>${L.t}</h1></header>
+    <header class="top"><p class="eyebrow">${tr.short} · ${L.time}</p><h1>${L.t}</h1></header>
     <p class="why">${L.why}</p>
     ${jumps.length > 1 ? `<div class="jump">${jumps.map(([k, t]) => `<button class="chip" data-x="jump" data-to="${k}">${t}</button>`).join('')}</div>` : ''}`;
   if (L.spot) h += sec('Nhận ra dạng này khi', `<ul class="plain">${lis(L.spot)}</ul>`);
@@ -344,7 +353,7 @@ function pickMix(last) {
 }
 
 function vPracList() {
-  app.innerHTML = `<header class="top"><div class="eyebrow">${Object.keys(GEN).filter(mastered).length}/${Object.keys(GEN).length} dạng thành thạo</div><h1>Luyện tập</h1>
+  app.innerHTML = `<header class="top"><p class="eyebrow">${Object.keys(GEN).filter(mastered).length}/${Object.keys(GEN).length} dạng thành thạo</p><h1>Luyện tập</h1>
     <p class="sub">Đề sinh ngẫu nhiên, đáp số do máy tính lại, có lời giải từng bước. Gõ số kiểu 398,27 hoặc 398.27; phần trăm gõ 14,6.</p></header>
     ${cta('#luyen-tron', 'Ôn tổng hợp', 'Trộn ngẫu nhiên theo ưu tiên')}
     ${GROUPS.map(gr => `<h2>${gr.t} <span class="pts">${gr.p}</span></h2><div class="list">${gr.g.map(genRow).join('')}</div>`).join('')}`;
@@ -353,7 +362,7 @@ function vPracList() {
 function genRow(id) {
   const s = S.g[id], m = s && s.m;
   const st = !s || !s.n ? 'Chưa làm' : m ? `Thành thạo · đúng ${s.ok}/${s.n}` : `Đúng ${s.ok}/${s.n} · chuỗi ${Math.min(s.st, 3)}/3`;
-  return `<a class="li" href="#luyen-${id}"><span class="ic${m ? ' done' : ''}">${m ? '✓' : '·'}</span><span class="tx"><b>${GEN[id].name}</b><small>${st}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+  return `<a class="li" href="#luyen-${id}"><span class="ic${m ? ' done' : ''}">${m ? '<i class="tick" title="Thành thạo"></i>' : '–'}</span><span class="tx"><b>${GEN[id].name}</b><small>${st}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
 }
 
 function vPrac(id) {
@@ -423,7 +432,7 @@ function vMocks() {
   app.innerHTML = `<header class="top"><h1>Đề thử</h1><p class="sub">Làm ra giấy, bấm giờ 90 phút. Xong mở lời giải từng câu và tự chấm theo thang điểm.</p></header>
     ${MOCKS.map(m => {
       const sc = mockScore(m);
-      return `<a class="card deck" href="#de-${m.id}"><div class="badges">${m.real ? '<span class="bd hot">Đề thật 2025</span>' : '<span class="bd">Dự đoán theo cấu trúc năm nay</span>'}</div><h3>${m.t}</h3><p class="mut small">${m.sub}</p>${sc.any ? `<div class="small">Tự chấm gần nhất: <b>${fmt(sc.v)}/10</b></div>` : ''}</a>`;
+      return `<a class="card deck" href="#de-${m.id}"><div class="badges">${m.real ? '<span class="bd hot">Đề thật 2025</span>' : '<span class="bd">Dự đoán theo cấu trúc năm nay</span>'}</div><h3>${m.t}</h3><p class="mut small">${m.sub}</p>${sc.any ? `<div class="small">Tự chấm gần nhất: <b class="pen">${fmt(sc.v)}/10</b></div>` : ''}</a>`;
     }).join('')}
     <p class="note">Gợi ý: làm Đề thật 04 và 02 sau khi học xong Câu 4 và Câu 2; Đề dự đoán 1 tối thứ Năm; Đề dự đoán 2 sáng thứ Sáu (đọc lời giải là đủ nếu thiếu giờ).</p>`;
 }
@@ -491,6 +500,7 @@ function twice(btn, msg, fn) {
 function route() {
   timers.forEach(clearInterval); timers = [];
   app.onclick = app.onchange = app.onkeydown = null;
+  app.className = '';
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).replace(/\//g, '-');
   let m;
   try {

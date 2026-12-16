@@ -18,19 +18,19 @@ function pc(x, dp) { return fmt(x * 100, dp === undefined ? 2 : dp) + '%'; }
 const EXAM = {
   at: '2026-12-18T10:00:00+07:00',
   qs: [
-    { n: 'Câu 1', pts: '≈2đ', sure: true, pr: 3, title: 'Lý thuyết tình huống', ch: 'Trọng tâm Chương 1',
+    { n: 'Câu 1', pts: '≈2đ', sure: true, pr: 3, pen: 'chắc chắn có', title: 'Lý thuyết tình huống', ch: 'Trọng tâm Chương 1',
       types: ['Chọn cơ sở giá trị: thị trường, đầu tư, hoạt động kinh doanh, thanh lý…', 'Chọn phương pháp và giải thích vì sao không dùng phương pháp khác', 'Vận dụng nguyên tắc định giá, các yếu tố ảnh hưởng giá trị DN', 'Phân biệt giá trị và giá cả'],
       ex: 'Câu mẫu thầy/cô đưa: “DN lỗ 3 năm liên tiếp, dự kiến giải thể. Nên định giá theo cơ sở giá trị nào? Vì sao không nên dùng P/E?” Đề 2025: Câu 1 = 3đ, lấy từ danh sách câu hỏi ôn tập (năm nay đổi sang tình huống).',
       lessons: ['c1khung', 'c1coso', 'c1pp', 'c1nt', 'c1luyen'] },
-    { n: 'Câu 2', pts: '≈2đ', sure: false, hot: true, pr: 2, title: 'Bài tập ngắn: tài sản thuần (ANC)', ch: 'Chương 3 · đã ra 2/2 đề 2025',
+    { n: 'Câu 2', pts: '≈2đ', sure: false, hot: true, pr: 2, pen: 'ra cả 2 đề', title: 'Bài tập ngắn: tài sản thuần (ANC)', ch: 'Chương 3 · đã ra 2/2 đề 2025',
       types: ['Đánh giá lại phải thu (0%, bán cho công ty mua bán nợ), hàng tồn kho, TSCĐ', 'Lợi thế quyền thuê, tài sản cho thuê (niên kim)', 'Chứng khoán theo giá thị trường; TS vô hình lạc hậu về 0', 'Khoản nợ không phải trả'],
       ex: 'Cả Đề 02 và Đề 04 (2025) đều có câu ANC 3 điểm. Kèm theo có thể là lợi thế kinh doanh NĐ59.',
       lessons: ['anc', 'nd59'] },
-    { n: 'Câu 3', pts: '≈2đ', sure: false, pr: 4, title: 'Bài tập ngắn: chưa rõ dạng', ch: 'Ch2 / Ch3 / Ch4–5',
+    { n: 'Câu 3', pts: '≈2đ', sure: false, pr: 4, pen: 'học sau cùng', title: 'Bài tập ngắn: chưa rõ dạng', ch: 'Ch2 / Ch3 / Ch4–5',
       types: ['Cổ tức: Gordon, nhiều giai đoạn', 'P/E, P/B, EPS, giá trị sổ sách', 'Lợi thế kinh doanh NĐ59', 'Tiền tệ theo thời gian; chi phí vốn, WACC'],
       ex: 'Đề 2025 chỉ có 3 câu nên chưa có mẫu cho câu này. Học sau cùng, theo thứ tự trong lộ trình.',
       lessons: ['gordon', 'ddm', 'pepb', 'pegordon', 'tonghop', 'wacc', 'tvm', 'risk'] },
-    { n: 'Câu 4', pts: '4đ', sure: true, hot: true, pr: 1, title: 'Bài tập tổng hợp: FCFE', ch: 'Ch4 (nền Ch2) · đã ra 2/2 đề 2025',
+    { n: 'Câu 4', pts: '4đ', sure: true, hot: true, pr: 1, pen: 'học trước', title: 'Bài tập tổng hợp: FCFE', ch: 'Ch4 (nền Ch2) · đã ra 2/2 đề 2025',
       types: ['Tính FCFE từ báo cáo lưu chuyển tiền tệ', 'k<sub>e</sub> theo CAPM', 'Định giá VCSH bằng FCFE 2 giai đoạn', 'Ý phụ: tỷ lệ chi trả nếu dùng hết FCFE trả cổ tức; so sánh FCFE và FCFF'],
       ex: 'Câu 4 điểm của cả Đề 02 và Đề 04 (2025) đều là dạng này. Phương án dự phòng: cổ tức + P/E + P/B (kiểu Vĩnh Ninh), nằm ở Câu 3.',
       lessons: ['nen', 'lctt', 'fcf', 'dcf'] }
