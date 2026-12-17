@@ -192,10 +192,11 @@ function vLesson(id) {
     <header class="top"><p class="eyebrow">${tr.short} · bài ${tr.lessons.indexOf(id) + 1}/${tr.lessons.length} · ${L.time}</p><h1>${L.t}</h1></header>
     <p class="why">${L.why}</p>
     ${jumps.length > 1 ? `<div class="jump">${jumps.map(([k, t]) => `<button class="chip" data-x="jump" data-to="${k}">${t}</button>`).join('')}</div>` : ''}`;
-  if (L.spot) h += sec('Nhận ra dạng này khi', `<ul class="plain">${lis(L.spot)}</ul>`);
+  if (L.spot && !L.learn) h += sec('Nhận ra dạng này khi', `<ul class="plain">${lis(L.spot)}</ul>`);
   if (L.map) h += sec('Cả Chương 1 trên một trang', `<p>Chương 1 chỉ trả lời một câu hỏi: <b>doanh nghiệp này đáng bao nhiêu tiền?</b> Muốn trả lời cho chắc, đi lần lượt qua các bước dưới đây, mỗi bước là một bài.</p><div class="list">${tr.lessons.map((lid, i) => mapRow(lid, i, lid === id)).join('')}</div>`);
   if (L.intro) h += L.intro;
   if (L.learn) h += L.learn.map(ideaSec).join('');
+  if (L.spot && L.learn) h += sec('Nhận ra dạng này khi', `<ul class="plain">${lis(L.spot)}</ul>`);
   if (L.f) h += sec('Công thức', L.f.map(x => `<div class="f">${x}</div>`).join('') + (L.fnote ? `<p class="note">${L.fnote}</p>` : ''), 's-f');
   if (L.rules) h += sec('Bảng điều chỉnh', `<div class="rules">${L.rules.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`, 's-r');
   if (L.steps) h += sec('Các bước làm', `<ol class="steps">${lis(L.steps)}</ol>`);

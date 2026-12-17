@@ -17,6 +17,7 @@ function tbl(head, rows) {
     rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
 }
 const sg = x => (x >= 0 ? '+' : '−') + fmt(Math.abs(x)); // số có dấu
+const sw = s => `<span class="sw">${s}</span>`; // dòng giải thích “vì sao” dưới một bước
 
 /* CAPM ngẫu nhiên, k_e nằm trong [lo, hi] */
 function capm(lo, hi) {
@@ -64,7 +65,10 @@ const GEN = {
     return {
       text: `${c.text}. Lãi suất vay ${pc(kd, 1)}, thuế suất ${pc(t, 0)}. Giá trị thị trường vốn cổ phần ${E} tỷ đồng, nợ ${D} tỷ đồng. Tính k<sub>e</sub> và WACC.`,
       parts: [{ q: 'k<sub>e</sub>', a: c.ke, pct: 1 }, { q: 'WACC', a: w, pct: 1 }],
-      sol: [c.line, `k<sub>d</sub>(1 − t) = ${pc(kd, 1)} × ${fmt(1 - t)} = ${pc(kdt, 3)}`, `E/V = ${E}/${V} = ${pc(wE)}; D/V = ${D}/${V} = ${pc(wD)}`, `WACC = ${pc(wE)} × ${pc(c.ke, 3)} + ${pc(wD)} × ${pc(kdt, 3)} = <b>${pc(w, 3)}</b>`],
+      sol: [c.line + sw('Chi phí vốn cổ phần: cổ đông đòi lãi phi rủi ro R<sub>f</sub> cộng phần bù rủi ro nhân β.' + (c.useRm ? ' Đề cho lợi suất thị trường R<sub>m</sub> nên phần bù = R<sub>m</sub> − R<sub>f</sub>.' : ' Đề cho sẵn phần bù nên nhân thẳng với β.')),
+        `k<sub>d</sub>(1 − t) = ${pc(kd, 1)} × ${fmt(1 - t)} = ${pc(kdt, 3)}` + sw(`Chi phí nợ sau thuế: lãi vay được trừ khi tính thuế, nên DN chỉ thực tốn ${pc(kd, 1)} × (1 − ${pc(t, 0)}).`),
+        `E/V = ${E}/${V} = ${pc(wE)}; D/V = ${D}/${V} = ${pc(wD)}` + sw(`Tỷ trọng: tổng vốn V = ${E} + ${D} = ${V}; mỗi nguồn chiếm bao nhiêu phần.`),
+        `WACC = ${pc(wE)} × ${pc(c.ke, 3)} + ${pc(wD)} × ${pc(kdt, 3)} = <b>${pc(w, 3)}</b>` + sw('Trung bình có trọng số chi phí 2 nguồn vốn (giống điểm trung bình theo tín chỉ). WACC dùng để chiết khấu FCFF; FCFE và cổ tức dùng k<sub>e</sub>.')],
       tip: c.useRm ? 'Đề cho lợi suất danh mục thị trường → phải trừ R<sub>f</sub>.' : 'Đề cho phần bù → nhân thẳng với β, không trừ R<sub>f</sub>.'
     };
   } },
@@ -475,9 +479,10 @@ const GEN = {
     return {
       text: `Tổng vốn ${fmt(total, 0)} trđ: vay ${pc(wd, 0)}, CP ưu đãi ${pc(wp, 0)}, CP thường ${pc(we, 0)}. Vay ngân hàng A ${fmt(L1, 0)} trđ lãi ${pc(r1, 1)}, ngân hàng B phần còn lại lãi ${pc(r2, 1)}. CP ưu đãi phát hành ${fmt(Pp, 0)} đ, cổ tức ${fmt(Dpp, 0)} đ, phí phát hành ${fmt(fl, 0)} đ/CP. Năm trước trả cổ tức thường ${fmt(D0, 0)} đ/CP, giá ${fmt(P0, 0)} đ, g = ${pc(g, 1)}. Thuế ${pc(t, 0)}. Tính chi phí từng nguồn và WACC.`,
       parts: [{ q: 'k<sub>d</sub> sau thuế', a: kdt, pct: 1 }, { q: 'k<sub>p</sub>', a: kp, pct: 1 }, { q: 'k<sub>e</sub>', a: ke, pct: 1 }, { q: 'WACC', a: w, pct: 1 }],
-      sol: [`Tổng nợ = ${fmt(Dt)}; B = ${fmt(L2)}. k<sub>d</sub> = (${fmt(L1, 0)} × ${pc(r1, 1)} + ${fmt(L2)} × ${pc(r2, 1)})/${fmt(Dt)} = ${pc(kd, 3)} → sau thuế <b>${pc(kdt, 3)}</b>`,
-        `k<sub>p</sub> = ${F(fmt(Dpp, 0), `${fmt(Pp, 0)} − ${fmt(fl, 0)}`)} = <b>${pc(kp, 3)}</b>`, `k<sub>e</sub> = ${F(`${fmt(D0, 0)} × ${fmt(1 + g, 3)}`, fmt(P0, 0))} + ${pc(g, 1)} = <b>${pc(ke, 3)}</b>`,
-        `WACC = ${pc(wd, 0)} × ${pc(kdt, 3)} + ${pc(wp, 0)} × ${pc(kp, 3)} + ${pc(we, 0)} × ${pc(ke, 3)} = <b>${pc(w, 3)}</b>`],
+      sol: [`Tổng nợ = ${fmt(Dt)}; B = ${fmt(L2)}. k<sub>d</sub> = (${fmt(L1, 0)} × ${pc(r1, 1)} + ${fmt(L2)} × ${pc(r2, 1)})/${fmt(Dt)} = ${pc(kd, 3)} → sau thuế <b>${pc(kdt, 3)}</b>` + sw('Lãi suất bình quân của 2 khoản vay, tính theo số tiền vay; rồi nhân (1 − t) vì lãi vay được trừ khi tính thuế.'),
+        `k<sub>p</sub> = ${F(fmt(Dpp, 0), `${fmt(Pp, 0)} − ${fmt(fl, 0)}`)} = <b>${pc(kp, 3)}</b>` + sw('Cổ tức ưu đãi cố định chia cho số tiền DN thực thu khi phát hành (giá trừ phí). Không nhân (1 − t).'),
+        `k<sub>e</sub> = ${F(`${fmt(D0, 0)} × ${fmt(1 + g, 3)}`, fmt(P0, 0))} + ${pc(g, 1)} = <b>${pc(ke, 3)}</b>` + sw('Theo Gordon: cổ đông đòi tỷ suất cổ tức năm tới D<sub>1</sub>/P<sub>0</sub> cộng tốc độ tăng g; D<sub>1</sub> = D<sub>0</sub> × (1 + g) vì đề cho cổ tức năm trước.'),
+        `WACC = ${pc(wd, 0)} × ${pc(kdt, 3)} + ${pc(wp, 0)} × ${pc(kp, 3)} + ${pc(we, 0)} × ${pc(ke, 3)} = <b>${pc(w, 3)}</b>` + sw('Trung bình có trọng số chi phí của 3 nguồn vốn theo tỷ trọng đề cho.')],
       tip: 'Chỉ chi phí nợ vay nhân (1 − t).'
     };
   } },

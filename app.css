@@ -361,6 +361,7 @@ details.chk .ans p { margin: 2px 0; }
 .pw-s { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .sol { padding-left: 22px; }
 .sol li { padding: 4px 0; }
+.sw { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--mut); }
 .tip { padding: 10px 12px; border-radius: 4px; background: var(--warn-soft); font-size: 14.5px; }
 
 /* Trắc nghiệm */
